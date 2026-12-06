@@ -1,3 +1,4 @@
+
 <!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>自画像素描</title>
 <style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f7f5f2;color:#222}
@@ -6,7 +7,9 @@ button{background:#9b3a55;color:#fff;border:0;cursor:pointer}.row{margin:10px 0;
 canvas{max-width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 1px 6px #0002}.note{color:#666;font-size:13px}</style></head><body>
 <h1>自画像素描</h1>
 <p class="note">选一张正面清晰的人像照片，程序在你的浏览器里把它变成铅笔素描。照片不会上传到任何地方。</p>
-<div class="row"><input type="file" id="f" accept="image/*"></div>
+<div class="row"><input type="file" id="f" accept="image/*"><button id="camBtn" type="button">📷 用摄像头拍照</button></div>
+<div id="camBox" style="display:none"><video id="vid" autoplay playsinline muted style="width:100%;max-width:360px;border-radius:8px;background:#000"></video>
+<div class="row"><button id="snapBtn" type="button">拍照</button><button id="closeBtn" type="button" style="background:#777">关闭摄像头</button></div></div>
 <div class="row"><label>画风 <select id="mode"><option value="rough">粗线条速写（一笔勾勒）</option><option value="fine">细致铅笔素描</option></select></label>
 <label>线条粗细 <input type="range" id="thick" min="1" max="6" step="1" value="3"></label>
 <label>线条深浅 <input type="range" id="dark" min="0.8" max="2" step="0.05" value="1.5"></label>
@@ -58,6 +61,14 @@ function render(){if(!IM)return;if($("mode").value==="rough")return renderRough(
   const paper=247+(Math.random()-0.5)*7;let o=paper*(1-m)+Math.max(0,Math.min(255,v+(Math.random()-0.5)*9))*m;
   p[i*4]=o;p[i*4+1]=o*0.99;p[i*4+2]=o*0.96;p[i*4+3]=255}
  g.putImageData(d,0,0);$("save").style.display="inline-block"}
+let STREAM=null;
+function closeCam(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null}$("camBox").style.display="none"}
+$("camBtn").onclick=async()=>{try{STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:960}},audio:false});
+ $("vid").srcObject=STREAM;$("camBox").style.display="block"}catch(e){alert("无法打开摄像头：请在浏览器地址栏允许使用摄像头，或改用“选择文件”。")}};
+$("closeBtn").onclick=closeCam;
+$("snapBtn").onclick=()=>{const v=$("vid");if(!v.videoWidth)return;const t=document.createElement("canvas");t.width=v.videoWidth;t.height=v.videoHeight;
+ const x=t.getContext("2d");x.translate(t.width,0);x.scale(-1,1);x.drawImage(v,0,0);
+ const im=new Image();im.onload=()=>{IM=im;closeCam();render()};im.src=t.toDataURL("image/jpeg",0.92)};
 $("f").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{IM=im;render()};im.src=u};
 ["dark","det","vig","mode","thick"].forEach(i=>$(i).onchange=render);
 $("save").onclick=()=>$("c").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sketch.png";a.click()});
