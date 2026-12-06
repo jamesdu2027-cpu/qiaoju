@@ -327,7 +327,7 @@ async function make(keep,more){
   else{txt="<p class='note'>"+esc(A.none)+"</p>";var ttl=A.cand+" "+(k+1)}
   cards+="<div class='card' style='flex:1;min-width:210px;max-width:260px'><div class='note' style='font-weight:700'>"+esc(ttl)+"</div><div class='av'>"+svg+"</div><div style='margin:6px 0'>"+(STY!=="2"?"<button class='sec' onclick='savePng("+c+",0)'>"+esc(HR().sv[0])+"</button> ":"")+(STY!=="1"?"<button class='sec' onclick='savePng("+c+",1)'>"+esc(HR().sv[1])+"</button>":"")+"</div>"+txt+"</div>"}
  const a=t.shapes[f.face],b=t.eyeO[f.eyes],c2=t.mouthO[f.mouth];
- let h="<div class='card'><div class='res'>"+(IMG?"<div><div class='note'>"+esc(t.resFeat)+"</div><img class='ph' src='"+esc($("prev").src)+"'></div>":"")
+ let h="<div class='card'><div class='res'>"+""
  +"<div style='flex:1;min-width:230px'><h3 style='margin-top:0'>"+esc(t.resMate)+"</h3><p>"+esc(t.look.replace("{a}",a).replace("{b}",b).replace("{c}",c2))+"</p><p>"+esc(ageText())+"</p>"+($("tend").value==="0"?"<p>"+esc(HR().tline.replace("{P}",P))+"</p>":"")+($("hair").value==="any"?"":"<p>"+esc(HR().line.replace("{h}",HR()[gender][+$("hair").value]))+"</p>")+"<p>"+esc(tr.length?t.charT.replace("{P}",P).replace("{t}",tr.join(sep)):t.charN)+"</p></div></div></div>"
  +"<div class='res' style='margin-top:6px'>"+cards+"</div><div id='psk'></div><div class='row'><button onclick='make(true,true)'>"+esc(A.again)+"</button></div>"
  +"<h3>"+esc(t.resWhy)+"</h3><p class='note'>"+esc(t.why)+"</p>";
