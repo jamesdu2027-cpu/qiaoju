@@ -45,7 +45,7 @@ button{background:#9c3d54;color:#fff;border:0;cursor:pointer}button.sec{backgrou
 
 <h3 id="s6"></h3>
 <div class="row"><span id="hairL"></span><select id="hair"></select></div>
-<div class="row"><span id="styL"></span><select id="sty" onchange="if(LASTRES)make(true)"></select></div>
+<div class="row" style="display:none"><span id="styL"></span><select id="sty" onchange="if(LASTRES)make(true)"></select></div>
 
 <h3 id="s7"></h3>
 <div class="row"><span id="tendL"></span><select id="tend"></select></div>
@@ -177,8 +177,8 @@ function snap(){const v=$("vid");if(!v.videoWidth)return;const c=document.create
  c.toBlob(b=>{const url=URL.createObjectURL(b);const im=new Image();im.onload=()=>{IMG=im;$("prev").src=url;$("prev").style.display="block";$("det").textContent="";closeCam()};im.src=url},"image/jpeg",0.92)}
 
 const HAIR={
-zh:{s7:"7. 长相倾向",tend:["偏向你的{P}（默认）","像你自己"],pph:"{P}的照片（可选）：",pm:"没有照片时，请选{P}的脸型、眼距、嘴形：",tline:"长相倾向：偏向你的{P}。",sty:["卡通＋素描（两种都要）","只要卡通","只要素描"],styL:"画风",sv:["保存卡通","保存素描"],any:"不限（每张不同）",f:["长直发","齐肩短发","侧马尾","蓬松卷发","丸子头","长发中分"],m:["短发","侧分短发","蓬松卷发","寸头","中长发盖耳","超短发"],s6:"6. 希望灵魂伴侣的发型",L:"发型",oppo:"灵魂伴侣自动为异性",line:"发型：{h}。"},
-en:{s7:"7. Facial resemblance",tend:["Leans toward your {P} (default)","Like yourself"],pph:"Photo of your {P} (optional): ",pm:"No photo? Choose your {P}'s face shape, eye spacing, mouth:",tline:"Looks lean toward your {P}.",sty:["Cartoon + sketch (both)","Cartoon only","Sketch only"],styL:"Style",sv:["Save cartoon","Save sketch"],any:"No preference (varies)",f:["Long straight","Shoulder-length bob","Side ponytail","Big curls","Bun","Long, center part"],m:["Short","Side-parted short","Wavy/curly","Buzz cut","Medium, over the ears","Very short crop"],s6:"6. Hairstyle you'd like your soulmate to have",L:"Hairstyle",oppo:"Your soulmate is automatically the opposite sex",line:"Hairstyle: {h}."}};
+zh:{s7:"7. 长相倾向",tend:["偏向你的{P}（默认）","像你自己"],pph:"{P}的照片（可选）：",pm:"没有照片时，请选{P}的脸型、眼距、嘴形：",tline:"长相倾向：偏向你的{P}。",sty:["卡通＋素描（两种都要）","只要卡通","只要素描"],styL:"画风",sv:["保存卡通","保存素描"],psk:"真人素描（来自你上传的{P}照片）",noph:"上传{P}的照片，这里会生成他/她的真人素描。",noph2:"上传你的照片，这里会生成你的真人素描。",any:"不限（每张不同）",f:["长直发","齐肩短发","侧马尾","蓬松卷发","丸子头","长发中分"],m:["短发","侧分短发","蓬松卷发","寸头","中长发盖耳","超短发"],s6:"6. 希望灵魂伴侣的发型",L:"发型",oppo:"灵魂伴侣自动为异性",line:"发型：{h}。"},
+en:{s7:"7. Facial resemblance",tend:["Leans toward your {P} (default)","Like yourself"],pph:"Photo of your {P} (optional): ",pm:"No photo? Choose your {P}'s face shape, eye spacing, mouth:",tline:"Looks lean toward your {P}.",sty:["Cartoon + sketch (both)","Cartoon only","Sketch only"],styL:"Style",sv:["Save cartoon","Save sketch"],psk:"Realistic sketch (from the photo of your {P})",noph:"Upload a photo of your {P} to get a realistic pencil sketch here.",noph2:"Upload your photo to get a realistic pencil sketch here.",any:"No preference (varies)",f:["Long straight","Shoulder-length bob","Side ponytail","Big curls","Bun","Long, center part"],m:["Short","Side-parted short","Wavy/curly","Buzz cut","Medium, over the ears","Very short crop"],s6:"6. Hairstyle you'd like your soulmate to have",L:"Hairstyle",oppo:"Your soulmate is automatically the opposite sex",line:"Hairstyle: {h}."}};
 function HR(){return HAIR[LANG]||HAIR.en}
 function fillHair(){const H=HR(),g=$("mate").value,cur=$("hair").value||"any";
  $("hair").innerHTML="<option value='any'>"+esc(H.any)+"</option>"+H[g].map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$("hair").value=cur}
@@ -190,7 +190,7 @@ function fillT(){const H=HR(),P=parentWord(),cur=$("tend").value||"0",t=L[LANG];
 let PIMG=null,PT=null;
 function onPFile(){const f=$("pfile").files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{PIMG=im;PT=null;$("pprev").src=url;$("pprev").style.display="inline-block"};im.src=url}
-function fillSty(){fillT();const H=HR(),cur=$("sty").value||"0";$("sty").innerHTML=H.sty.map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$("sty").value=cur;$("styL").textContent=H.styL}
+function fillSty(){fillT();const H=HR(),cur=$("sty").value||"1";$("sty").innerHTML=H.sty.map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$("sty").value=cur;$("styL").textContent=H.styL}
 function syncMate(){$("mate").value=$("me").value==="m"?"f":"m";fillHair();fillSty();updateS3()}
 function setLang(){
  LANG=$("lang").value;document.documentElement.lang=LANG;const t=L[LANG];
@@ -329,9 +329,9 @@ async function make(keep,more){
  const a=t.shapes[f.face],b=t.eyeO[f.eyes],c2=t.mouthO[f.mouth];
  let h="<div class='card'><div class='res'>"+(IMG?"<div><div class='note'>"+esc(t.resFeat)+"</div><img class='ph' src='"+esc($("prev").src)+"'></div>":"")
  +"<div style='flex:1;min-width:230px'><h3 style='margin-top:0'>"+esc(t.resMate)+"</h3><p>"+esc(t.look.replace("{a}",a).replace("{b}",b).replace("{c}",c2))+"</p><p>"+esc(ageText())+"</p>"+($("tend").value==="0"?"<p>"+esc(HR().tline.replace("{P}",P))+"</p>":"")+($("hair").value==="any"?"":"<p>"+esc(HR().line.replace("{h}",HR()[gender][+$("hair").value]))+"</p>")+"<p>"+esc(tr.length?t.charT.replace("{P}",P).replace("{t}",tr.join(sep)):t.charN)+"</p></div></div></div>"
- +"<div class='res' style='margin-top:6px'>"+cards+"</div><div class='row'><button onclick='make(true,true)'>"+esc(A.again)+"</button></div>"
+ +"<div class='res' style='margin-top:6px'>"+cards+"</div><div id='psk'></div><div class='row'><button onclick='make(true,true)'>"+esc(A.again)+"</button></div>"
  +"<h3>"+esc(t.resWhy)+"</h3><p class='note'>"+esc(t.why)+"</p>";
- $("out").innerHTML=h;LASTRES=true;sketchAll()}
+ $("out").innerHTML=h;LASTRES=true;setTimeout(realSketch,30)}
 
 function sketchAll(){const STY=$("sty").value;if(STY==="1")return;document.querySelectorAll(".av").forEach(av=>{const sv=av.querySelector("svg");if(!sv)return;
  const x=new XMLSerializer().serializeToString(sv);const img=new Image();
@@ -350,6 +350,34 @@ function sketchAll(){const STY=$("sty").value;if(STY==="1")return;document.query
   g.putImageData(o,0,0);c.className="sk";c.style.cssText="width:100%;max-width:200px;height:auto;border-radius:6px;display:block;margin-top:8px";
   if(STY==="2")av.innerHTML="";av.appendChild(c)};
  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(x)})}
+function boxBlur(src,w,h,r){const out=new Float32Array(src.length),tmp=new Float32Array(src.length);
+ for(let y=0;y<h;y++){let s=0;const o=y*w;for(let x=-r;x<=r;x++)s+=src[o+Math.min(w-1,Math.max(0,x))];
+  for(let x=0;x<w;x++){tmp[o+x]=s/(2*r+1);s+=src[o+Math.min(w-1,x+r+1)]-src[o+Math.max(0,x-r)]}}
+ for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=tmp[Math.min(h-1,Math.max(0,y))*w+x];
+  for(let y=0;y<h;y++){out[y*w+x]=s/(2*r+1);s+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x]}}return out}
+function gauss(a,w,h,sig){const r=Math.max(1,Math.round(sig*0.9));let o=a;for(let i=0;i<3;i++)o=boxBlur(o,w,h,r);return o}
+function photoSketch(IM){const MAX=900,sc=Math.min(1,MAX/Math.max(IM.naturalWidth,IM.naturalHeight));
+ const W=Math.round(IM.naturalWidth*sc),H=Math.round(IM.naturalHeight*sc),c=document.createElement("canvas");c.width=W;c.height=H;
+ const g=c.getContext("2d");g.drawImage(IM,0,0,W,H);const d=g.getImageData(0,0,W,H),p=d.data;
+ let gray=new Float32Array(W*H);for(let i=0;i<W*H;i++)gray[i]=0.299*p[i*4]+0.587*p[i*4+1]+0.114*p[i*4+2];
+ // 局部对比增强（简化版）
+ const loc=gauss(gray,W,H,Math.max(W,H)/12);for(let i=0;i<W*H;i++)gray[i]=Math.max(0,Math.min(255,(gray[i]-loc[i])*1.0+loc[i]));
+ const sm=gauss(gray,W,H,2.2);
+ const inv=new Float32Array(W*H);for(let i=0;i<W*H;i++)inv[i]=255-sm[i];
+ const sig=8*W/900*1.0,bl=gauss(inv,W,H,sig),tone=gauss(gray,W,H,2.2),gm=1.5;
+ const vg=true,cx=W/2,cy=H*0.46,ax=W*0.5,ay=H*0.56;
+ for(let i=0;i<W*H;i++){let v=Math.min(255,sm[i]*255/(256-bl[i]));v=255*Math.pow(v/255,gm);
+  const t=255-(255-tone[i])*0.75;v=v*t/255;v=(v-128)*1.1+128+4;
+  let m=1;if(vg){const x=(i%W-cx)/ax,y=(Math.floor(i/W)-cy)/ay,r=Math.sqrt(x*x+y*y);m=r<0.72?1:Math.max(0,1-(r-0.72)/0.28);m=m*m*(3-2*m)}
+  const paper=247+(Math.random()-0.5)*7;let o=paper*(1-m)+Math.max(0,Math.min(255,v+(Math.random()-0.5)*9))*m;
+  p[i*4]=o;p[i*4+1]=o*0.99;p[i*4+2]=o*0.96;p[i*4+3]=255}
+ g.putImageData(d,0,0);return c}
+function realSketch(){const box=document.getElementById("psk");if(!box)return;const toP=$("tend").value==="0",P=parentWord(),src=toP?PIMG:IMG;
+ if(!src){box.innerHTML="<p class='note'>"+esc(toP?HR().noph.replace("{P}",P):HR().noph2)+"</p>";return}
+ const c=photoSketch(src);c.style.cssText="width:100%;max-width:340px;height:auto;border-radius:6px;display:block";c.className="psk";
+ box.innerHTML="<h3>"+esc(HR().psk.replace("{P}",toP?P:""))+"</h3>";box.appendChild(c);
+ const bt=document.createElement("button");bt.className="sec";bt.textContent=HR().sv[1];bt.style.marginTop="8px";
+ bt.onclick=()=>c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sketch.png";a.click()});box.appendChild(bt)}
 function savePng(n,kind){const av=document.querySelectorAll(".av")[n];if(!av)return;
  const dl=(c,name)=>c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click()});
  if(kind===1){const c=av.querySelector("canvas.sk");if(c)dl(c,"soulmate-sketch"+(n+1)+".png");return}
