@@ -30,7 +30,7 @@ button{background:#9c3d54;color:#fff;border:0;cursor:pointer}button.sec{backgrou
 
 <h3 id="s2"></h3>
 <div class="row"><span id="meL"></span><select id="me"><option value="m"></option><option value="f"></option></select>
-<span id="mateL"></span><select id="mate"><option value="f"></option><option value="m"></option></select></div>
+<span id="mateL" style="display:none"></span><select id="mate" style="display:none"><option value="f"></option><option value="m"></option></select><span id="oppo" class="note"></span></div>
 
 <h3 id="s3"></h3>
 <div class="chips" id="traits"></div><div class="note" id="hint"></div>
@@ -43,6 +43,16 @@ button{background:#9c3d54;color:#fff;border:0;cursor:pointer}button.sec{backgrou
 <span id="eyeL"></span><select id="eyes"></select>
 <span id="mouthL"></span><select id="mouth"></select></div>
 
+<h3 id="s6"></h3>
+<div class="row"><span id="hairL"></span><select id="hair"></select></div>
+<div class="row"><span id="styL"></span><select id="sty" onchange="if(LASTRES)make(true)"></select></div>
+
+<h3 id="s7"></h3>
+<div class="row"><span id="tendL"></span><select id="tend"></select></div>
+<div class="row"><span id="pphL"></span><input type="file" id="pfile" accept="image/*" onchange="onPFile()"><img id="pprev" style="display:none;width:70px;height:88px;object-fit:cover;border-radius:6px"></div>
+<div class="row"><span id="pmL" class="note"></span></div>
+<div class="row"><select id="pface"></select><select id="peyes"></select><select id="pmouth"></select></div>
+
 <div class="row" style="margin-top:14px"><button id="go" onclick="make()"></button></div>
 <div id="out"></div>
 <p class="note" id="note"></p>
@@ -51,14 +61,14 @@ button{background:#9c3d54;color:#fff;border:0;cursor:pointer}button.sec{backgrou
 <script>
 const LANGS=["zh","en","es","vi","th","ko","ja","ka"];
 const L={
-zh:{title:"灵魂伴侣画像",warn:"仅供娱乐和自我了解，不是科学预测，也不是婚恋建议。照片只在你的浏览器里处理，不会上传。",intro:"上传一张正面照片，选择你想找的伴侣性别，再选你希望伴侣像父亲或母亲的哪些特点，程序会画出一个“灵魂伴侣”形象，并写出性格特点。",
+zh:{title:"灵魂伴侣画像",warn:"仅供娱乐和自我了解，不是科学预测，也不是婚恋建议。照片只在你的浏览器里处理，不会上传。",intro:"上传一张正面照片，选择你的性别（灵魂伴侣自动是异性）和希望的发型，再选你希望伴侣像父亲或母亲的哪些特点，程序会画出一个“灵魂伴侣”形象，并写出性格特点。",
 s1:"1. 选一张正面、清晰的照片",s2:"2. 性别",me:"我是",mate:"想找的伴侣是",male:"男",female:"女",s3:"3. 希望伴侣有哪些像你{P}的特点（最多选3个）",father:"父亲",mother:"母亲",hint:"依据：有观察认为，人们常被类似异性或同性父母的特点吸引。这里取与伴侣性别相同的那位父亲或母亲。",
 s4:"5. 脸部特征（照片检测不准时可手动改）",faceL:"脸型",eyeL:"眼距",mouthL:"嘴",shapes:["圆脸","鹅蛋脸","长脸","方脸"],eyeO:["眼距偏近","眼距适中","眼距偏宽"],mouthO:["嘴偏小","嘴适中","嘴偏宽"],
 go:"生成灵魂伴侣",busy:"正在分析……（第一次需要下载人脸模型，请稍等）",noface:"没有自动检测到人脸（可能模型没加载成功），已使用你手动选择的特征。",ok:"已检测到人脸并填好特征，可再手动调整。",
 resFeat:"你的面部特征",resMate:"你的灵魂伴侣画像",resChar:"性格特点",resWhy:"为什么这样推测",save:"保存图片",
 look:"外貌倾向：与你相似——{a}，{b}，{c}。",charT:"希望有你{P}的这些特点：{t}。",charN:"（未选择性格特点）",
 why:"研究发现，人们的伴侣在外貌、年龄、背景上往往有一定相似性（“同类婚配”），长期生活后表情和习惯也会趋同，这就是常说的“夫妻相”。另有一些研究认为，人会受异性或同性父母特点的影响，但结果并不一致，影响也不大。这个画像只是把你的面部特征和你选择的性格倾向组合出来，仅供娱乐，不能预测真实的缘分。",
-note:"提示：脸型、眼距、嘴形的判断用的是简单的比例阈值，只是粗略分类。画像是风格化的卡通，不是真人。",
+note:"提示：灵魂伴侣的发型按你的选择画，不照搬照片。脸型、眼距、嘴形的判断用的是简单的比例阈值，只是粗略分类。画像是风格化的卡通，不是真人。",
 traits:["沉稳","幽默","勤劳","温柔","坚强","博学","有艺术气质","慷慨"]},
 en:{title:"Soulmate Portrait",warn:"For fun and self-reflection only; not a scientific prediction or relationship advice. Your photo is processed in your browser and is never uploaded.",intro:"Upload a front-facing photo, choose the partner's gender, then pick the traits you'd like your partner to share with your father or mother. The program draws a 'soulmate' portrait and describes the character.",
 s1:"1. Choose a clear, front-facing photo",s2:"2. Gender",me:"I am",mate:"Looking for a",male:"male",female:"female",s3:"3. Traits you'd like your partner to share with your {P} (up to 3)",father:"father",mother:"mother",hint:"Basis: some observations suggest people are drawn to partners resembling a parent. Here we use the parent of the same gender as the partner.",
@@ -166,6 +176,22 @@ function closeCam(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=nu
 function snap(){const v=$("vid");if(!v.videoWidth)return;const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
  c.toBlob(b=>{const url=URL.createObjectURL(b);const im=new Image();im.onload=()=>{IMG=im;$("prev").src=url;$("prev").style.display="block";$("det").textContent="";closeCam()};im.src=url},"image/jpeg",0.92)}
 
+const HAIR={
+zh:{s7:"7. 长相倾向",tend:["偏向你的{P}（默认）","像你自己"],pph:"{P}的照片（可选）：",pm:"没有照片时，请选{P}的脸型、眼距、嘴形：",tline:"长相倾向：偏向你的{P}。",sty:["卡通＋素描（两种都要）","只要卡通","只要素描"],styL:"画风",sv:["保存卡通","保存素描"],any:"不限（每张不同）",f:["长直发","齐肩短发","侧马尾","蓬松卷发","丸子头","长发中分"],m:["短发","侧分短发","蓬松卷发","寸头","中长发盖耳","超短发"],s6:"6. 希望灵魂伴侣的发型",L:"发型",oppo:"灵魂伴侣自动为异性",line:"发型：{h}。"},
+en:{s7:"7. Facial resemblance",tend:["Leans toward your {P} (default)","Like yourself"],pph:"Photo of your {P} (optional): ",pm:"No photo? Choose your {P}'s face shape, eye spacing, mouth:",tline:"Looks lean toward your {P}.",sty:["Cartoon + sketch (both)","Cartoon only","Sketch only"],styL:"Style",sv:["Save cartoon","Save sketch"],any:"No preference (varies)",f:["Long straight","Shoulder-length bob","Side ponytail","Big curls","Bun","Long, center part"],m:["Short","Side-parted short","Wavy/curly","Buzz cut","Medium, over the ears","Very short crop"],s6:"6. Hairstyle you'd like your soulmate to have",L:"Hairstyle",oppo:"Your soulmate is automatically the opposite sex",line:"Hairstyle: {h}."}};
+function HR(){return HAIR[LANG]||HAIR.en}
+function fillHair(){const H=HR(),g=$("mate").value,cur=$("hair").value||"any";
+ $("hair").innerHTML="<option value='any'>"+esc(H.any)+"</option>"+H[g].map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$("hair").value=cur}
+function fillT(){const H=HR(),P=parentWord(),cur=$("tend").value||"0",t=L[LANG];
+ $("s7").textContent=H.s7;$("tend").innerHTML=H.tend.map((x,i)=>"<option value='"+i+"'>"+esc(x.replace("{P}",P))+"</option>").join("");$("tend").value=cur;
+ $("pphL").textContent=H.pph.replace("{P}",P);$("pmL").textContent=H.pm.replace("{P}",P);
+ const fl=(id,arr)=>{const c=$(id).value||"1";$(id).innerHTML=arr.map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$(id).value=c};
+ fl("pface",t.shapes);fl("peyes",t.eyeO);fl("pmouth",t.mouthO)}
+let PIMG=null,PT=null;
+function onPFile(){const f=$("pfile").files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{PIMG=im;PT=null;$("pprev").src=url;$("pprev").style.display="inline-block"};im.src=url}
+function fillSty(){fillT();const H=HR(),cur=$("sty").value||"0";$("sty").innerHTML=H.sty.map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$("sty").value=cur;$("styL").textContent=H.styL}
+function syncMate(){$("mate").value=$("me").value==="m"?"f":"m";fillHair();fillSty();updateS3()}
 function setLang(){
  LANG=$("lang").value;document.documentElement.lang=LANG;const t=L[LANG];
  $("warn").textContent=t.warn;$("ttl").textContent=t.title;document.title=t.title;$("intro").textContent=t.intro;
@@ -179,11 +205,12 @@ function setLang(){
  {const cur=$("age").value||"2";$("age").innerHTML=A.o.map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$("age").value=cur}$("camBtn").textContent=CAM[LANG][0];$("snapBtn").textContent=CAM[LANG][1];$("closeBtn").textContent=CAM[LANG][2];$("note").textContent=t.note;
  const sel=[...document.querySelectorAll("#traits input:checked")].map(i=>+i.value);
  $("traits").innerHTML=t.traits.map((x,i)=>"<label><input type='checkbox' value='"+i+"'"+(sel.includes(i)?" checked":"")+" onchange='limit(this)'><span>"+esc(x)+"</span></label>").join("");
- updateS3();if(LASTRES)make(true)}
+ $("s6").textContent=HR().s6;$("hairL").textContent=HR().L;$("oppo").textContent="→ "+HR().oppo;
+ syncMate();if(LASTRES)make(true)}
 function parentWord(){return $("mate").value==="m"?L[LANG].father:L[LANG].mother}
 function updateS3(){const t=L[LANG];$("s3").textContent=t.s3.replace("{P}",parentWord());$("hint").textContent=t.hint}
 function limit(el){if(document.querySelectorAll("#traits input:checked").length>3)el.checked=false}
-$("mate").addEventListener("change",()=>{updateS3();});
+$("me").addEventListener("change",syncMate);
 ["face","eyes","mouth"].forEach(id=>$(id).addEventListener("change",()=>{F[id]=+$(id).value}));
 
 function onFile(){const f=$("file").files[0];if(!f)return;
@@ -204,23 +231,23 @@ function measure(p){
  const m=d(p[48],p[54])/faceW;const mouth=m<0.3?0:m>0.38?2:1;
  return{face,eyes,mouth,r,gap,m}}
 
-async function detect(){
- if(!IMG)return false;
+async function detect(IM,T){IM=IM||IMG;T=T||{F:F,main:true};
+ if(!IM)return false;
  if(typeof faceapi==="undefined")return false;
  const M="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model/";
  await faceapi.nets.tinyFaceDetector.loadFromUri(M);
  await faceapi.nets.faceLandmark68TinyNet.loadFromUri(M);
- const r=await faceapi.detectSingleFace(IMG,new faceapi.TinyFaceDetectorOptions({inputSize:416})).withFaceLandmarks(true);
+ const r=await faceapi.detectSingleFace(IM,new faceapi.TinyFaceDetectorOptions({inputSize:416})).withFaceLandmarks(true);
  if(!r)return false;
  const p=r.landmarks.positions,m=measure(p);
- F.face=m.face;F.eyes=m.eyes;F.mouth=m.mouth;
+ T.F.face=m.face;T.F.eyes=m.eyes;T.F.mouth=m.mouth;
  // 肤色：取两颊中点附近的小块平均色
- try{const c=document.createElement("canvas");c.width=IMG.naturalWidth;c.height=IMG.naturalHeight;const x=c.getContext("2d");x.drawImage(IMG,0,0);
+ try{const c=document.createElement("canvas");c.width=IM.naturalWidth;c.height=IM.naturalHeight;const x=c.getContext("2d");x.drawImage(IM,0,0);
   const pts=[[p[3],p[31]],[p[13],p[35]]];let R=0,G=0,B=0,n=0;
   pts.forEach(([a,b])=>{const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,s=Math.max(3,d(p[0],p[16])*0.05);
    const dt=x.getImageData(Math.max(0,cx-s),Math.max(0,cy-s),s*2,s*2).data;for(let i=0;i<dt.length;i+=4){R+=dt[i];G+=dt[i+1];B+=dt[i+2];n++}});
-  if(n)SKIN=[Math.round(R/n),Math.round(G/n),Math.round(B/n)]}catch(e){}
- ["face","eyes","mouth"].forEach(k=>$(k).value=F[k]);
+  if(n){const sk=[Math.round(R/n),Math.round(G/n),Math.round(B/n)];if(T.main)SKIN=sk;else T.skin=sk}}catch(e){}
+ if(T.main)["face","eyes","mouth"].forEach(k=>$(k).value=F[k]);
  return true}
 
 // ---- 画像 ----
@@ -280,34 +307,54 @@ async function make(keep,more){
  if(more)BATCH++;else if(!keep){BATCH=0}
  if(!keep&&!more){$("out").innerHTML="<p>"+esc(t.busy)+"</p>";
   let ok=false;try{ok=await detect()}catch(e){ok=false}
-  $("det").textContent=IMG?(ok?t.ok:t.noface):""}
+  $("det").textContent=IMG?(ok?t.ok:t.noface):"";PT=null;if(PIMG){try{const T={F:{face:1,eyes:1,mouth:1},main:false};if(await detect(PIMG,T))PT=T}catch(e){}}}
  const f=F,gender=$("mate").value,P=parentWord();
  const sel=[...document.querySelectorAll("#traits input:checked")].map(i=>+i.value);
  const tr=sel.map(i=>t.traits[i]);
  const sep=(LANG==="zh"||LANG==="ja")?"、":", ";
  const hist=[5,3,1,0,2,4];
- let cards="";
+ let cards="";const STY=$("sty").value;
  for(let c=0;c<3;c++){
-  const k=BATCH*3+c,hs=(k+(gender==="f"?0:1))%6,hc=(k*5+c)%6,cl=(k*2+c)%6,glasses=(k%4===2),smile=[14,18,11][c];
-  const svg=avatarSVG(f.face,f.eyes,f.mouth,gender,SKIN,hs,hc,cl,glasses,smile);
+  const k=BATCH*3+c,hs=($("hair").value==="any")?(k+(gender==="f"?0:1))%6:+$("hair").value,hc=(k*5+c)%6,cl=(k*2+c)%6,glasses=(k%4===2),smile=[14,18,11][c];
+  const PF=PT?PT.F:{face:+$("pface").value,eyes:+$("peyes").value,mouth:+$("pmouth").value},toP=$("tend").value==="0";
+  const ff=!toP?[f.face,f.eyes,f.mouth]:c===0?[PF.face,PF.eyes,PF.mouth]:c===1?[PF.face,f.eyes,f.mouth]:[f.face,PF.eyes,PF.mouth];
+  const svg=avatarSVG(ff[0],ff[1],ff[2],gender,(toP&&PT&&PT.skin)?PT.skin:SKIN,hs,hc,cl,glasses,smile);
   let txt="";
   if(sel.length){const m=sel[c%sel.length],m2=sel[(c+1)%sel.length];
    const pr=TD[LANG][m],pr2=TD[LANG][m2];
    txt="<p><b>"+esc(A.tog)+"：</b>"+esc(pr[0])+(sel.length>1?"；"+esc(pr2[0]):"")+"</p><p><b>"+esc(A.wat)+"：</b>"+esc(pr[1])+"</p>";
    var ttl=A.cand+" "+(k+1)+" · "+A.type.replace("{t}",t.traits[m])}
   else{txt="<p class='note'>"+esc(A.none)+"</p>";var ttl=A.cand+" "+(k+1)}
-  cards+="<div class='card' style='flex:1;min-width:210px;max-width:260px'><div class='note' style='font-weight:700'>"+esc(ttl)+"</div><div class='av'>"+svg+"</div><div style='margin:6px 0'><button class='sec' onclick='savePng("+c+")'>"+esc(t.save)+"</button></div>"+txt+"</div>"}
+  cards+="<div class='card' style='flex:1;min-width:210px;max-width:260px'><div class='note' style='font-weight:700'>"+esc(ttl)+"</div><div class='av'>"+svg+"</div><div style='margin:6px 0'>"+(STY!=="2"?"<button class='sec' onclick='savePng("+c+",0)'>"+esc(HR().sv[0])+"</button> ":"")+(STY!=="1"?"<button class='sec' onclick='savePng("+c+",1)'>"+esc(HR().sv[1])+"</button>":"")+"</div>"+txt+"</div>"}
  const a=t.shapes[f.face],b=t.eyeO[f.eyes],c2=t.mouthO[f.mouth];
  let h="<div class='card'><div class='res'>"+(IMG?"<div><div class='note'>"+esc(t.resFeat)+"</div><img class='ph' src='"+esc($("prev").src)+"'></div>":"")
- +"<div style='flex:1;min-width:230px'><h3 style='margin-top:0'>"+esc(t.resMate)+"</h3><p>"+esc(t.look.replace("{a}",a).replace("{b}",b).replace("{c}",c2))+"</p><p>"+esc(ageText())+"</p><p>"+esc(tr.length?t.charT.replace("{P}",P).replace("{t}",tr.join(sep)):t.charN)+"</p></div></div></div>"
+ +"<div style='flex:1;min-width:230px'><h3 style='margin-top:0'>"+esc(t.resMate)+"</h3><p>"+esc(t.look.replace("{a}",a).replace("{b}",b).replace("{c}",c2))+"</p><p>"+esc(ageText())+"</p>"+($("tend").value==="0"?"<p>"+esc(HR().tline.replace("{P}",P))+"</p>":"")+($("hair").value==="any"?"":"<p>"+esc(HR().line.replace("{h}",HR()[gender][+$("hair").value]))+"</p>")+"<p>"+esc(tr.length?t.charT.replace("{P}",P).replace("{t}",tr.join(sep)):t.charN)+"</p></div></div></div>"
  +"<div class='res' style='margin-top:6px'>"+cards+"</div><div class='row'><button onclick='make(true,true)'>"+esc(A.again)+"</button></div>"
  +"<h3>"+esc(t.resWhy)+"</h3><p class='note'>"+esc(t.why)+"</p>";
- $("out").innerHTML=h;LASTRES=true}
+ $("out").innerHTML=h;LASTRES=true;sketchAll()}
 
-function savePng(n){const sv=document.querySelectorAll(".av svg")[n];if(!sv)return;
+function sketchAll(){const STY=$("sty").value;if(STY==="1")return;document.querySelectorAll(".av").forEach(av=>{const sv=av.querySelector("svg");if(!sv)return;
  const x=new XMLSerializer().serializeToString(sv);const img=new Image();
- img.onload=()=>{const c=document.createElement("canvas");c.width=480;c.height=580;c.getContext("2d").drawImage(img,0,0,480,580);
-  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="soulmate"+(n+1)+".png";a.click()})};
+ img.onload=()=>{const W=480,H=580,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(img,0,0,W,H);
+  const d=g.getImageData(0,0,W,H),px=d.data,gray=new Uint8ClampedArray(W*H);
+  for(let i=0;i<W*H;i++)gray[i]=0.299*px[i*4]+0.587*px[i*4+1]+0.114*px[i*4+2];
+  const t=document.createElement("canvas");t.width=W;t.height=H;const tg=t.getContext("2d");
+  const id=tg.createImageData(W,H);for(let i=0;i<W*H;i++){const v=255-gray[i];id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}
+  tg.putImageData(id,0,0);const b=document.createElement("canvas");b.width=W;b.height=H;const bg=b.getContext("2d");
+  bg.filter="blur(3px)";bg.drawImage(t,0,0);bg.filter="none";const bd=bg.getImageData(0,0,W,H).data;
+  const o=g.createImageData(W,H);
+  for(let i=0;i<W*H;i++){let v=Math.min(255,gray[i]*256/(256-bd[i*4]));v=255*Math.pow(v/255,1.8);
+   const n=(Math.random()-0.5)*14;v=Math.max(0,Math.min(255,v*0.94+8+n));
+   o.data[i*4]=v;o.data[i*4+1]=v*0.985;o.data[i*4+2]=v*0.95;o.data[i*4+3]=255}
+  g.putImageData(o,0,0);c.className="sk";c.style.cssText="width:100%;max-width:200px;height:auto;border-radius:6px;display:block;margin-top:8px";
+  if(STY==="2")av.innerHTML="";av.appendChild(c)};
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(x)})}
+function savePng(n,kind){const av=document.querySelectorAll(".av")[n];if(!av)return;
+ const dl=(c,name)=>c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click()});
+ if(kind===1){const c=av.querySelector("canvas.sk");if(c)dl(c,"soulmate-sketch"+(n+1)+".png");return}
+ const sv=av.querySelector("svg");if(!sv)return;const x=new XMLSerializer().serializeToString(sv);const img=new Image();
+ img.onload=()=>{const c=document.createElement("canvas");c.width=480;c.height=580;c.getContext("2d").drawImage(img,0,0,480,580);dl(c,"soulmate-cartoon"+(n+1)+".png")};
  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(x)}
 setLang();
 </script></body></html>
