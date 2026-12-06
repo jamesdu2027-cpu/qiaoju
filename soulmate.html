@@ -177,8 +177,8 @@ function snap(){const v=$("vid");if(!v.videoWidth)return;const c=document.create
  c.toBlob(b=>{const url=URL.createObjectURL(b);const im=new Image();im.onload=()=>{IMG=im;$("prev").src=url;$("prev").style.display="block";$("det").textContent="";closeCam()};im.src=url},"image/jpeg",0.92)}
 
 const HAIR={
-zh:{s7:"7. 长相倾向",tend:["偏向你的{P}（默认）","像你自己"],pph:"{P}的照片（可选）：",pm:"没有照片时，请选{P}的脸型、眼距、嘴形：",tline:"长相倾向：偏向你的{P}。",sty:["卡通＋素描（两种都要）","只要卡通","只要素描"],styL:"画风",sv:["保存卡通","保存素描"],psk:"真人素描（来自你上传的{P}照片）",noph:"上传{P}的照片，这里会生成他/她的真人素描。",noph2:"上传你的照片，这里会生成你的真人素描。",any:"不限（每张不同）",f:["长直发","齐肩短发","侧马尾","蓬松卷发","丸子头","长发中分"],m:["短发","侧分短发","蓬松卷发","寸头","中长发盖耳","超短发"],s6:"6. 希望灵魂伴侣的发型",L:"发型",oppo:"灵魂伴侣自动为异性",line:"发型：{h}。"},
-en:{s7:"7. Facial resemblance",tend:["Leans toward your {P} (default)","Like yourself"],pph:"Photo of your {P} (optional): ",pm:"No photo? Choose your {P}'s face shape, eye spacing, mouth:",tline:"Looks lean toward your {P}.",sty:["Cartoon + sketch (both)","Cartoon only","Sketch only"],styL:"Style",sv:["Save cartoon","Save sketch"],psk:"Realistic sketch (from the photo of your {P})",noph:"Upload a photo of your {P} to get a realistic pencil sketch here.",noph2:"Upload your photo to get a realistic pencil sketch here.",any:"No preference (varies)",f:["Long straight","Shoulder-length bob","Side ponytail","Big curls","Bun","Long, center part"],m:["Short","Side-parted short","Wavy/curly","Buzz cut","Medium, over the ears","Very short crop"],s6:"6. Hairstyle you'd like your soulmate to have",L:"Hairstyle",oppo:"Your soulmate is automatically the opposite sex",line:"Hairstyle: {h}."}};
+zh:{s7:"7. 长相倾向",tend:["偏向你的{P}（默认）","像你自己"],pph:"上传一张{P}或你欣赏的异性的照片（可选，用来生成真人素描）：",pm:"没有照片时，请选{P}的脸型、眼距、嘴形：",tline:"长相倾向：偏向你的{P}。",sty:["卡通＋素描（两种都要）","只要卡通","只要素描"],styL:"画风",sv:["保存卡通","保存素描"],psk:"真人素描（来自你上传的照片）",noph:"上传一张{P}或你欣赏的异性的照片，这里会生成真人素描。",noph2:"上传你的照片，这里会生成你的真人素描。",any:"不限（每张不同）",f:["长直发","齐肩短发","侧马尾","蓬松卷发","丸子头","长发中分"],m:["短发","侧分短发","蓬松卷发","寸头","中长发盖耳","超短发"],s6:"6. 希望灵魂伴侣的发型",L:"发型",oppo:"灵魂伴侣自动为异性",line:"发型：{h}。"},
+en:{s7:"7. Facial resemblance",tend:["Leans toward your {P} (default)","Like yourself"],pph:"Upload a photo of your {P} or of someone of the opposite sex you admire (optional, for the realistic sketch): ",pm:"No photo? Choose your {P}'s face shape, eye spacing, mouth:",tline:"Looks lean toward your {P}.",sty:["Cartoon + sketch (both)","Cartoon only","Sketch only"],styL:"Style",sv:["Save cartoon","Save sketch"],psk:"Realistic sketch (from the photo of your {P})",noph:"Upload a photo of your {P} to get a realistic pencil sketch here.",noph2:"Upload your photo to get a realistic pencil sketch here.",any:"No preference (varies)",f:["Long straight","Shoulder-length bob","Side ponytail","Big curls","Bun","Long, center part"],m:["Short","Side-parted short","Wavy/curly","Buzz cut","Medium, over the ears","Very short crop"],s6:"6. Hairstyle you'd like your soulmate to have",L:"Hairstyle",oppo:"Your soulmate is automatically the opposite sex",line:"Hairstyle: {h}."}};
 function HR(){return HAIR[LANG]||HAIR.en}
 function fillHair(){const H=HR(),g=$("mate").value,cur=$("hair").value||"any";
  $("hair").innerHTML="<option value='any'>"+esc(H.any)+"</option>"+H[g].map((x,i)=>"<option value='"+i+"'>"+esc(x)+"</option>").join("");$("hair").value=cur}
@@ -372,8 +372,9 @@ function photoSketch(IM){const MAX=900,sc=Math.min(1,MAX/Math.max(IM.naturalWidt
   const paper=247+(Math.random()-0.5)*7;let o=paper*(1-m)+Math.max(0,Math.min(255,v+(Math.random()-0.5)*9))*m;
   p[i*4]=o;p[i*4+1]=o*0.99;p[i*4+2]=o*0.96;p[i*4+3]=255}
  g.putImageData(d,0,0);return c}
-function realSketch(){const box=document.getElementById("psk");if(!box)return;const toP=$("tend").value==="0",P=parentWord(),src=toP?PIMG:IMG;
- if(!src){box.innerHTML="<p class='note'>"+esc(toP?HR().noph.replace("{P}",P):HR().noph2)+"</p>";return}
+function realSketch(){const box=document.getElementById("psk");if(!box)return;const toP=$("tend").value==="0",P=parentWord(),src=PIMG;
+ if(!toP){box.innerHTML="";return}
+ if(!src){box.innerHTML="<p class='note'>"+esc(HR().noph.replace("{P}",P))+"</p>";return}
  const c=photoSketch(src);c.style.cssText="width:100%;max-width:340px;height:auto;border-radius:6px;display:block";c.className="psk";
  box.innerHTML="<h3>"+esc(HR().psk.replace("{P}",toP?P:""))+"</h3>";box.appendChild(c);
  const bt=document.createElement("button");bt.className="sec";bt.textContent=HR().sv[1];bt.style.marginTop="8px";
