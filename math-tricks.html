@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="zh">
 <head>
@@ -17,8 +18,8 @@ h1{font-size:1.6rem;margin:0 0 4px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer;font:inherit;font-size:.9rem}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs button{flex:1 1 22%;min-width:84px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
 .tabs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .chips button{padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
@@ -43,7 +44,60 @@ input[type=text]{padding:9px 12px;border:1px solid var(--line);border-radius:10p
 .fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
 .stats{color:var(--mute);font-size:.9rem}
 select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-@media (max-width:480px){.problem{font-size:1.6rem}.digits{font-size:1.9rem}}
+.stage{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:620px){.stage{grid-template-columns:170px 1fr}}
+.presenter{display:flex;justify-content:center;align-items:flex-start}
+.presenter svg{width:150px;height:auto}
+.board{background:#1f4d3a;color:#f4f1e6;border-radius:12px;padding:12px;min-height:200px;border:6px solid #8b6b45}
+.board .bt{font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.board .bl{font-size:1.05rem;margin:4px 0;font-variant-numeric:tabular-nums}
+.board .digits{color:#fff;min-height:0;margin:4px 0}
+.board .digits .pt{color:#ffd54a}
+.board .digits .res{color:#9be7b0}
+.board .digits .d.pad{color:#ffb74a}
+.subtitle{background:var(--hl);border-radius:10px;padding:10px 12px;min-height:3.4em;margin:12px 0}
+label{font-size:.9rem;color:var(--mute)}
+#pres .mouth{opacity:0;transform-box:fill-box;transform-origin:center}
+#pres.talking .mouth{opacity:1;animation:talk .28s ease-in-out infinite alternate}
+#pres.talking .smile{opacity:0}
+#pres .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+#pres.talking{animation:bob .6s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.7)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#pres.talking,#pres.talking .mouth,#pres .eye{animation:none}}
+.funbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px;font-size:.95rem}
+.funbar .badge{background:var(--hl);border-radius:999px;padding:2px 10px}
+.funbar .mute{color:var(--mute);font-size:.85rem}
+.funbar .btn{padding:4px 10px;font-size:.85rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;z-index:60;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-16px;width:9px;height:15px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(540deg)}}
+.choice{font-size:1.4rem;min-width:4.5em;padding:12px 20px;font-variant-numeric:tabular-nums}
+.choice.right{background:var(--ok);color:#fff;border-color:var(--ok);opacity:1}
+.choice.wrong{background:var(--bad);color:#fff;border-color:var(--bad);opacity:.75}
+.quiz{border-top:2px dashed var(--line);margin-top:12px;padding-top:12px}
+.qhead{font-weight:700;margin-bottom:4px}
+.score{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{border:3px solid var(--tc);border-radius:12px;padding:6px 12px;background:var(--card);font-size:1.05rem}
+.tchip.active{background:var(--tc);color:#fff}
+.timerbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 2px}
+.timerbar i{display:block;height:100%;width:100%;background:var(--accent);transition:width .2s linear}
+.gq{font-size:2.4rem;font-weight:700;margin:8px 0;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid2 select,.grid2 input{width:100%}
+.gh{margin:0 0 6px;font-size:1.25rem}
+.review li{margin:8px 0}
+.review ol{margin:4px 0 0;padding-left:20px;color:var(--mute);font-size:.92rem}
+.hat{display:none}
+#pres.hat-wizard .h-wizard,#pres.hat-party .h-party,#pres.hat-crown .h-crown{display:inline}
+#pres.cheer{animation:jump .35s ease-in-out 3}
+#pres.cheer .mouth{opacity:1}
+#pres.cheer .smile{opacity:0}
+@keyframes jump{50%{transform:translateY(-14px)}}
+@media (max-width:480px){.problem{font-size:1.6rem}.digits{font-size:1.9rem}.gq{font-size:1.9rem}}
 </style>
 </head>
 <body>
@@ -58,11 +112,15 @@ select{padding:8px;border-radius:10px;border:1px solid var(--line);background:va
   </div>
 </header>
 <p class="note" id="t-note"></p>
+<div class="funbar" id="funbar"></div>
 <div class="tabs">
   <button data-tab="learn" id="tab-learn"></button>
   <button data-tab="practice" id="tab-practice"></button>
+  <button data-tab="teacher" id="tab-teacher"></button>
+  <button data-tab="game" id="tab-game"></button>
 </div>
 <div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
 </div>
 
 <script>
@@ -101,7 +159,11 @@ function frameValue(fr){
 }
 
 // ---------- problem generators ----------
-var METHODS=['shift','x5','x25','x11','head','sq5','x99','add98'];
+var METHODS=['shift','x5','x25','x11','head','sq5','x99','add98','pow','log'];
+var SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+function sup(n){return String(n).split('').map(function(d){return SUPD.charAt(Number(d));}).join('');}
+function subs(n){return String(n).split('').map(function(d){return SUBD.charAt(Number(d));}).join('');}
+function ipow(b,n){var r=1;for(var i=0;i<n;i++)r*=b;return r;}
 var GEN={
   shift:function(){
     var bases=['3.2','45','250','0.5','7.25','12','0.07','1.5','600','0.04','86','9.3','0.01','100','0.3','18'];
@@ -125,6 +187,14 @@ var GEN={
     return {m:'add98',a:a,b:b,base:base,d:d,text:a+' + '+b,ans:String(a+b)};
   }
 };
+GEN.pow=function(){
+  var b=pick([2,3,4,5,6,7,8,9,10]),mx=b===2?10:(b===10?6:(b<=5?5:3)),n=rnd(2,mx);
+  return {m:'pow',b:b,n:n,text:b+sup(n),ans:String(ipow(b,n))};
+};
+GEN.log=function(){
+  var base=pick([2,3,4,5,10]),mx={2:10,3:6,4:5,5:5,10:6}[base],k=rnd(1,mx);
+  return {m:'log',base:base,k:k,x:ipow(base,k),text:'log'+subs(base)+' '+ipow(base,k),ans:String(k)};
+};
 function demoProblem(m){
   if(m==='shift')return {m:'shift',a:'0.01',pf:'100',k:2,first:true,text:'100 × 0.01',ans:'1'};
   if(m==='x5')return {m:'x5',n:48,text:'48 × 5',ans:'240'};
@@ -133,6 +203,8 @@ function demoProblem(m){
   if(m==='head')return {m:'head',t:2,u1:3,u2:7,text:'23 × 27',ans:'621'};
   if(m==='sq5')return {m:'sq5',t:3,n:35,text:'35 × 35',ans:'1225'};
   if(m==='x99')return {m:'x99',n:47,text:'47 × 99',ans:'4653'};
+  if(m==='pow')return {m:'pow',b:2,n:5,text:'2'+sup(5),ans:'32'};
+  if(m==='log')return {m:'log',base:2,k:3,x:8,text:'log'+subs(2)+' 8',ans:'3'};
   return {m:'add98',a:356,b:98,base:100,d:2,text:'356 + 98',ans:'454'};
 }
 
@@ -143,7 +215,7 @@ var I18N={
   sub:'中国小学常见的口算、巧算方法：一步一步演示，并可自己练习。',
   note:'这些方法在其他国家也有人教，这里整理的是中国小学里常见的讲法。',
   learn:'学方法',practice:'练习',
-  names:{shift:'小数点移位',x5:'乘5',x25:'乘25',x11:'两位数乘11',head:'头同尾合十',sq5:'尾数是5的平方',x99:'乘99',add98:'凑整加法'},
+  names:{shift:'小数点移位',x5:'乘5',x25:'乘25',x11:'两位数乘11',head:'头同尾合十',sq5:'尾数是5的平方',x99:'乘99',add98:'凑整加法',pow:'指数（乘方）',log:'对数'},
   rules:{
    shift:'乘以10、100、1000：小数点向右移1、2、3位。乘以0.1、0.01、0.001：小数点向左移1、2、3位。位数不够就补0。',
    x5:'n × 5 = n ÷ 2 × 10。',
@@ -152,7 +224,9 @@ var I18N={
    head:'两个两位数，十位相同，个位加起来等于10：十位 ×（十位+1）写在前面，个位 × 个位写在后面（不足两位补0）。',
    sq5:'个位是5的数的平方：十位 ×（十位+1）写在前面，后面接25。',
    x99:'n × 99 = n × 100 − n。',
-   add98:'加接近整百、整千的数：先加整数，再减去差的那一点。'
+   add98:'加接近整百、整千的数：先加整数，再减去差的那一点。',
+   pow:'b的n次方，就是把b连乘n次。底数相同相乘，指数相加。任何不是0的数的0次方都是1。',
+   log:'以b为底x的对数，是在问：b的几次方等于x？因为2的3次方是8，所以以2为底8的对数是3。'
   },
   newEx:'换一个例子',prev:'上一步',next:'下一步',replay:'重新演示',
   demo:'演示',
@@ -162,6 +236,27 @@ var I18N={
   ok:'答对了！',bad:'不对，再想想，或者点"看讲解"。',empty:'先输入答案。',
   stats:function(c,t,s){return '答对 '+c+' / '+t+'　连续答对 '+s;},
   reset:'清零',
+  tch:{tab:'播音员',ph:'例如：今天教加法 / 乘法 / 开平方 / 23×27 / 456+789',start:'开讲',pause:'暂停',resume:'继续',stop:'停止',replay:'重讲',speed:'语速',voice:'声音',random:'随机一课',
+    idle:'输入指令，或点下面的题目，播音员会自动讲课。',end:'讲完了。可以再输入一个指令。',
+    unsupported:'这个指令我还不会。可以试试：加法、乘法、开平方、小数点移位、乘5、乘25、乘11、头同尾合十、尾数是5的平方、乘99、凑整加法；也可以输入 23×27、456+789、开平方 1296。',
+    novoice:'没有找到中文语音，现在只显示字幕。可以在电脑或手机的系统设置里安装中文语音。',
+    tapVoice:'点一下屏幕，打开声音',
+    topics:{add:'加法',mul:'乘法',sqrt:'开平方',pow:'指数',log:'对数'},
+    quizTitle:'轮到你了！',another:'再来一题',tryAgain:'再试一次！',right:['太棒了！','答对了，真厉害！','完美！','你做到了！','天才！'],
+    newBadge:'获得新徽章：',sndOn:'音效开',sndOff:'音效关',
+    nextBadge:function(n,name){return '再得 '+n+' 颗星，获得“'+name+'”';},
+    game:{tab:'小组游戏',title:'小组游戏：分队比赛',intro:'把孩子分成几个队，每队商量后一起选答案。答对得10分；答错，下一队可以抢答，抢对得5分。赛后可以回看错题。',
+      teams:'队伍数量',topic:'题目类型',mix:'全部混合',rounds:'题目数量',timer:'每题时间',noTimer:'不限时',sec:'秒',
+      names:['红火箭队','蓝闪电队','绿巨人队','金星队'],start:'开始比赛',learn:'先学一课',
+      roundLbl:function(i,n){return '第 '+i+' / '+n+' 题';},
+      ask:function(i,n,q){return '第 '+i+' 题。'+n+'，请听题：'+q+' 是多少？';},
+      steal:function(n){return '抢答机会：'+n+'！答对得5分。';},
+      good:function(p){return '答对了！+'+p+' 分';},
+      wrongSteal:'不对！下一队可以抢答。',
+      fail:function(a){return '这题没人答对。正确答案是 '+a+'。';},
+      timeUp:'时间到！',next:'下一题',finish:'看结果',
+      final:'比赛结束！',winner:function(l){return '冠军：'+l+'！';},tie:function(l){return '平局，并列冠军：'+l+'！';},
+      pts:'分',review:'错题回看',noMiss:'全对！一道错题都没有。',answerIs:'正确答案：',playAgain:'再来一局',backSetup:'重新设置'}},
   s:{
    shiftA:function(p){return p.k>0?
      '找出10的幂 '+p.pf+'：它后面有 '+p.k+' 个零，所以另一个数的小数点要向右移 '+p.k+' 位。':
@@ -200,10 +295,10 @@ var I18N={
  },
  en:{
   title:'Mental Math Tricks',
-  sub:'Mental-math shortcuts commonly taught in Chinese primary schools, shown step by step, with practice.',
-  note:'These methods are taught in other countries too; this page collects the versions common in Chinese classrooms.',
+  sub:'Quick mental-math tricks, explained step by step. Watch the teacher, then practice.',
+  note:'These shortcuts are taught in many countries; this collection follows the versions common in Chinese primary schools.',
   learn:'Learn',practice:'Practice',
-  names:{shift:'Decimal-point shifting',x5:'Multiply by 5',x25:'Multiply by 25',x11:'Two-digit × 11',head:'Same tens, units add to 10',sq5:'Squares ending in 5',x99:'Multiply by 99',add98:'Round-number addition'},
+  names:{shift:'Moving the decimal point',x5:'Multiply by 5',x25:'Multiply by 25',x11:'Two-digit times 11',head:'Same tens, units add to 10',sq5:'Squares ending in 5',x99:'Multiply by 99',add98:'Adding by rounding',pow:'Exponents',log:'Logarithms'},
   rules:{
    shift:'Multiply by 10, 100, 1000: move the decimal point right 1, 2, 3 places. Multiply by 0.1, 0.01, 0.001: move it left 1, 2, 3 places. Add zeros if you run out of digits.',
    x5:'n × 5 = n ÷ 2 × 10.',
@@ -212,7 +307,9 @@ var I18N={
    head:'Two 2-digit numbers with the same tens digit and units digits that add to 10: write tens × (tens + 1), then units × units as two digits (pad with 0).',
    sq5:'Square of a number ending in 5: write tens × (tens + 1), then 25.',
    x99:'n × 99 = n × 100 − n.',
-   add98:'To add a number just under a round number, add the round number, then subtract the small gap.'
+   add98:'To add a number just under a round number, add the round number, then subtract the small gap.',
+   pow:'b to the power n means multiply b by itself n times. Same base: add the exponents. Any number except zero to the power 0 is 1.',
+   log:'The log base b of x asks: b to what power makes x? Since 2 cubed is 8, log base 2 of 8 is 3.'
   },
   newEx:'Another example',prev:'Back',next:'Next',replay:'Replay',
   demo:'Demo',
@@ -222,6 +319,27 @@ var I18N={
   ok:'Correct!',bad:'Not quite. Try again, or tap "Show steps".',empty:'Type an answer first.',
   stats:function(c,t,s){return 'Correct '+c+' / '+t+'   Streak '+s;},
   reset:'Reset',
+  tch:{tab:'Teacher',ph:'e.g. teach addition / multiplication / square root / 23×27 / 456+789',start:'Start',pause:'Pause',resume:'Resume',stop:'Stop',replay:'Replay',speed:'Speed',voice:'Voice',random:'Surprise me',
+    idle:'Type a command or tap a topic below, and the presenter will teach it.',end:'Lesson finished. Type another command.',
+    unsupported:'I do not know that one yet. Try: addition, multiplication, square root, decimal shifting, x5, x25, x11, same tens, squares ending in 5, x99, round-number addition; or type 23×27, 456+789, square root 1296.',
+    novoice:'No English voice was found, so only subtitles are shown. You can install a voice in your system settings.',
+    tapVoice:'Tap anywhere to turn the voice on',
+    topics:{add:'Addition',mul:'Multiplication',sqrt:'Square root',pow:'Exponents',log:'Logarithms'},
+    quizTitle:'Your turn!',another:'Another one',tryAgain:'Try again!',right:['Awesome!','You nailed it!','Perfect!','Great thinking!','Genius!'],
+    newBadge:'New badge: ',sndOn:'Sound on',sndOff:'Sound off',
+    nextBadge:function(n,name){return n+' more star'+(n>1?'s':'')+' to earn "'+name+'"';},
+    game:{tab:'Team Game',title:'Team Game: Class Showdown',intro:'Split the kids into teams. Each team talks it over and picks an answer together. Correct: 10 points. If a team misses, the next team can steal it for 5 points. Review the missed questions at the end.',
+      teams:'Number of teams',topic:'Topic',mix:'Everything mixed',rounds:'Questions',timer:'Time per question',noTimer:'No timer',sec:'seconds',
+      names:['Red Rockets','Blue Bolts','Green Giants','Gold Stars'],start:'Start the game',learn:'Learn it first',
+      roundLbl:function(i,n){return 'Question '+i+' of '+n;},
+      ask:function(i,n,q){return 'Question '+i+'. '+n+', what is '+q+'?';},
+      steal:function(n){return 'Steal chance for '+n+'! Correct is worth 5 points.';},
+      good:function(p){return 'Correct! +'+p+' points';},
+      wrongSteal:'Not quite! The next team can steal it.',
+      fail:function(a){return 'Nobody got it this time. The answer is '+a+'.';},
+      timeUp:'Time is up!',next:'Next question',finish:'See results',
+      final:'Game over!',winner:function(l){return 'Winner: '+l+'!';},tie:function(l){return 'It is a tie! Winners: '+l+'!';},
+      pts:'pts',review:'Review the missed questions',noMiss:'Perfect game! No missed questions.',answerIs:'Correct answer: ',playAgain:'Play again',backSetup:'Change settings'}},
   s:{
    shiftA:function(p){return p.k>0?
      'Find the power of ten, '+p.pf+': it has '+p.k+' zero'+(p.k>1?'s':'')+', so move the other number\'s decimal point '+p.k+' place'+(p.k>1?'s':'')+' to the right.':
@@ -259,6 +377,22 @@ var I18N={
   }
  }
 };
+I18N.zh.s.pow=function(p){
+  var cur=p.b,parts=[];for(var i=2;i<=p.n;i++){parts.push(cur+' × '+p.b+' = '+cur*p.b);cur*=p.b;}
+  return ['乘方的意思：'+p.b+' 的 '+p.n+' 次方，就是把 '+p.b+' 连乘 '+p.n+' 次。','一步一步算：'+parts.join('，'),p.text+' = '+p.ans];
+};
+I18N.en.s.pow=function(p){
+  var cur=p.b,parts=[];for(var i=2;i<=p.n;i++){parts.push(cur+' × '+p.b+' = '+cur*p.b);cur*=p.b;}
+  return ['An exponent means repeated multiplication: '+p.b+' to the power '+p.n+' is '+p.n+' copies of '+p.b+' multiplied together.','One step at a time: '+parts.join(', '),p.text+' = '+p.ans];
+};
+I18N.zh.s.log=function(p){
+  var ch=[];for(var i=1;i<=p.k;i++)ch.push(p.base+sup(i)+' = '+ipow(p.base,i));
+  return ['对数在问：'+p.base+' 的几次方等于 '+p.x+'？','一次一次地乘：'+ch.join('，'),'乘了 '+p.k+' 次就到 '+p.x+'，所以 '+p.text+' = '+p.ans];
+};
+I18N.en.s.log=function(p){
+  var ch=[];for(var i=1;i<=p.k;i++)ch.push(p.base+sup(i)+' = '+ipow(p.base,i));
+  return ['A logarithm asks: '+p.base+' to what power makes '+p.x+'?','Multiply one step at a time: '+ch.join(', '),'It took '+p.k+' steps to reach '+p.x+', so '+p.text+' = '+p.ans];
+};
 function explain(p,L){
   var S=I18N[L].s;
   if(p.m==='shift')return [S.shiftA(p),S.shiftB(p),S.shiftC(p)];
@@ -266,9 +400,21 @@ function explain(p,L){
 }
 // ---------- teacher: lessons that a presenter can speak ----------
 function tr(Z,zh,en){return Z?zh:en;}
+function unsupTxt(d,Z){
+  var out=[],neg=false;
+  d.split('').forEach(function(ch){if(ch==='⁻')neg=true;else out.push(SUPD.indexOf(ch));});
+  return (neg?(Z?'负 ':'negative '):'')+out.join('');
+}
+function prespeak(s,Z){
+  return s
+    .replace(/log([₀-₉]+)\s*/g,function(m,d){
+      var n=d.split('').map(function(c){return SUBD.indexOf(c);}).join('');
+      return Z?(' 以 '+n+' 为底的对数 '):(' log base '+n+' of ');})
+    .replace(/(\d)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,function(m,b,d){return b+(Z?' 的 '+unsupTxt(d,Z)+' 次方 ':' to the power of '+unsupTxt(d,Z)+' ');});
+}
 function speakable(s,L){
   var Z=L==='zh';
-  return String(s)
+  return prespeak(String(s),Z)
     .replace(/√/g,Z?' 根号 ':' square root of ')
     .replace(/×/g,Z?' 乘以 ':' times ').replace(/÷/g,Z?' 除以 ':' divided by ')
     .replace(/−/g,Z?' 减 ':' minus ').replace(/\+/g,Z?' 加 ':' plus ')
@@ -278,15 +424,15 @@ function pushS(sc,say,board,anim){sc.push({say:say,board:board===undefined?say:b
 
 function methodLesson(p,L){
   var Z=L==='zh',t=I18N[L],sc=[],steps=explain(p,L),name=t.names[p.m];
-  pushS(sc,tr(Z,'今天我们来学：'+name+'。','Today we learn: '+name+'.'),name);
+  pushS(sc,tr(Z,'今天我们来学：'+name+'。','Hi everyone! Today we are learning: '+name+'.'),null);
   pushS(sc,t.rules[p.m],t.rules[p.m]);
   pushS(sc,tr(Z,'来看一道题：','Here is a problem: ')+p.text,p.text);
   for(var i=0;i<steps.length;i++){
     var an=(p.m==='shift'&&i===1)?shiftFrames(p.a,p.k):null;
     pushS(sc,steps[i],steps[i],an);
   }
-  pushS(sc,tr(Z,'答案是 '+p.ans+'。今天就讲到这里，下次再见！','The answer is '+p.ans+'. That is all for today. See you next time!'),null);
-  return {title:name,ans:p.ans,text:p.text,script:sc};
+  pushS(sc,tr(Z,'答案是 '+p.ans+'。今天就讲到这里，下次再见！','The answer is '+p.ans+'. Great job! See you next time!'),null);
+  return {title:name,ans:p.ans,text:p.text,topic:p.m,script:sc};
 }
 
 // column addition for non-negative integers (up to 7 digits each)
@@ -309,7 +455,7 @@ function colAdd(a,b,Z){
 }
 function addLesson(a,b,L,ten){
   var Z=L==='zh',sc=[],title=tr(Z,'加法','Addition');
-  pushS(sc,tr(Z,'今天我们来学：加法。','Today we learn: addition.'),title);
+  pushS(sc,tr(Z,'今天我们来学：加法。','Hi everyone! Today we are learning: addition.'),null);
   if(ten){
     var c=10-ten.x,r=ten.y-c;
     pushS(sc,tr(Z,'先学凑十法。一位数相加超过10时，先把其中一个数凑成10。','First, the make-ten method. When two single digits add to more than 10, first make one of them into 10.'),null);
@@ -323,8 +469,8 @@ function addLesson(a,b,L,ten){
   pushS(sc,tr(Z,'来看一道题：','Here is a problem: ')+a+' + '+b,a+' + '+b);
   var col=colAdd(a,b,Z);
   col.sc.forEach(function(x){sc.push(x);});
-  pushS(sc,tr(Z,'答案是 '+col.sum+'。今天的加法就讲到这里，再见！','The answer is '+col.sum+'. That is all for addition today. Goodbye!'),'= '+col.sum);
-  return {title:title,ans:col.sum,text:a+' + '+b,script:sc};
+  pushS(sc,tr(Z,'答案是 '+col.sum+'。今天的加法就讲到这里，再见！','The answer is '+col.sum+'. Great job! See you next time!'),'= '+col.sum);
+  return {title:title,ans:col.sum,text:a+' + '+b,topic:'add',script:sc};
 }
 function addRandom(L){
   var x=rnd(6,9),y=rnd(11-x,9);
@@ -340,7 +486,7 @@ function splitTerms(b){
 function mulLesson(a,b,L){
   var Z=L==='zh',sc=[],title=tr(Z,'乘法','Multiplication');
   var terms=splitTerms(b),total=a*b;
-  pushS(sc,tr(Z,'今天我们来学：乘法的拆分法。','Today we learn: multiplication by splitting.'),title);
+  pushS(sc,tr(Z,'今天我们来学：乘法的拆分法。','Hi everyone! Today we are learning: multiplication by splitting.'),null);
   pushS(sc,tr(Z,'来看一道题：','Here is a problem: ')+a+' × '+b,a+' × '+b);
   if(terms.length===1){
     pushS(sc,tr(Z,'先算 '+a+' × '+terms[0].d+' = '+a*terms[0].d+(terms[0].p?'，再在后面补 '+terms[0].p+' 个零。':'。'),
@@ -357,8 +503,8 @@ function mulLesson(a,b,L){
     var sums=terms.slice().reverse().map(function(t){return a*t.v;});
     pushS(sc,tr(Z,'再把几部分加起来：','Now add the parts: ')+sums.join(' + ')+' = '+total,'= '+sums.join(' + ')+' = '+total);
   }
-  pushS(sc,tr(Z,'答案是 '+total+'。今天的乘法就讲到这里，再见！','The answer is '+total+'. That is all for multiplication today. Goodbye!'),null);
-  return {title:title,ans:String(total),text:a+' × '+b,script:sc};
+  pushS(sc,tr(Z,'答案是 '+total+'。今天的乘法就讲到这里，再见！','The answer is '+total+'. Great job! See you next time!'),null);
+  return {title:title,ans:String(total),text:a+' × '+b,topic:'mul',script:sc};
 }
 function mulRandom(L){
   return mulLesson(rnd(12,99),rnd(3,9),L);
@@ -378,7 +524,7 @@ function sqrtRule(n){
 function sqrtLesson(n,L){
   var Z=L==='zh',sc=[],title=tr(Z,'开平方速算','Square roots'),R=sqrtRule(n),r=Math.round(Math.sqrt(n));
   if(r*r!==n)return null;
-  pushS(sc,tr(Z,'今天我们来学：开平方的速算。这个方法只适用于完全平方数。','Today we learn: a mental way to take square roots. It only works for perfect squares.'),title);
+  pushS(sc,tr(Z,'今天我们来学：开平方的速算。这个方法只适用于完全平方数。','Hi everyone! Today we are learning a mental way to find square roots. It only works for perfect squares.'),null);
   pushS(sc,tr(Z,'来看一道题：求 '+n+' 的平方根。','Here is a problem: find the square root of '+n+'.'),'√'+n+' = ?');
   if(R&&R.r===r){
     pushS(sc,tr(Z,'先看个位：'+n+' 的个位是 '+R.last+'，所以平方根的个位是 '+R.lo+' 或 '+R.hi+'。','First the last digit: '+n+' ends in '+R.last+', so the root ends in '+R.lo+' or '+R.hi+'.'),
@@ -402,8 +548,8 @@ function sqrtLesson(n,L){
           n/100+' = '+s+' × '+s);
   }else return null;
   pushS(sc,tr(Z,'所以 √'+n+' = '+r+'。验算：'+r+' × '+r+' = '+n+'。','So the square root of '+n+' is '+r+'. Check: '+r+' × '+r+' = '+n+'.'),'√'+n+' = '+r);
-  pushS(sc,tr(Z,'今天的开平方就讲到这里，再见！','That is all for square roots today. Goodbye!'),null);
-  return {title:title,ans:String(r),text:'√'+n,script:sc};
+  pushS(sc,tr(Z,'今天的开平方就讲到这里，再见！','Great job! See you next time!'),null);
+  return {title:title,ans:String(r),text:'√'+n,topic:'sqrt',script:sc};
 }
 function sqrtRandom(L){
   var r;do{r=rnd(11,99);}while(r%10===0||r%10===5);
@@ -430,15 +576,25 @@ function problemFromExpr(sa,sb){
 }
 
 function parseCommand(t){
-  var s=String(t).toLowerCase(),m;
+  var s=String(t).toLowerCase().replace(/对数/g,' log '),m;
   m=s.match(/(?:开平方|平方根|根号|sqrt|square\s*root|√)\s*(?:of|是|为)?\s*(\d+)/)||s.match(/(\d+)\s*的\s*(?:算术)?平方根/);
   if(m)return {topic:'sqrt',expr:{n:Number(m[1])}};
   if(/开平方|平方根|根号|sqrt|square\s*root|√/.test(s))return {topic:'sqrt'};
+  m=s.match(/(\d+)\s*(?:\^|\*\*|to the power of|次方)\s*(\d+)/)||s.match(/(\d+)\s*的\s*(\d+)\s*次方/);
+  if(m)return {topic:'pow',expr:{b:Number(m[1]),n:Number(m[2])}};
+  m=/尾数|ending in 5|end in 5|ends in 5/.test(s)?null:s.match(/(\d+)\s*(squared|cubed|的平方|的立方)/);
+  if(m)return {topic:'pow',expr:{b:Number(m[1]),n:(m[2]==='squared'||m[2]==='的平方')?2:3}};
+  m=s.match(/log\s*_?(\d+)\s+(\d+)/);
+  if(m)return {topic:'log',expr:{base:Number(m[1]),x:Number(m[2])}};
+  m=s.match(/log\s*(?:base\s*(\d+)\s*(?:of)?\s*)?(\d+)/);
+  if(m)return {topic:'log',expr:{base:Number(m[1]||10),x:Number(m[2])}};
   m=s.match(/(\d+(?:\.\d+)?)\s*(?:×|x|\*|乘以|乘|times)\s*(\d+(?:\.\d+)?)/);
   if(m)return {topic:'mul',expr:{a:m[1],b:m[2]}};
   m=s.match(/(\d+)\s*(?:\+|加上|加|plus)\s*(\d+)/);
   if(m)return {topic:'add',expr:{a:m[1],b:m[2]}};
   if(/凑整|round[- ]number/.test(s))return {topic:'add98'};
+  if(/指数|乘方|exponent|power/.test(s))return {topic:'pow'};
+  if(/log/.test(s))return {topic:'log'};
   if(/合十|头同尾|same tens/.test(s))return {topic:'head'};
   if(/尾数|ending in 5|end in 5|ends in 5/.test(s))return {topic:'sq5'};
   if(/小数点|移位|decimal/.test(s))return {topic:'shift'};
@@ -451,9 +607,22 @@ function parseCommand(t){
   if(/加|add|plus|sum/.test(s))return {topic:'add'};
   return null;
 }
-function buildLesson(cmd,L){
+function buildLessonRaw(cmd,L){
   if(!cmd)return null;
   var e=cmd.expr,k=cmd.topic,p;
+  if(k==='pow'){
+    if(e){if(e.b<2||e.b>20||e.n<2||e.n>12||ipow(e.b,e.n)>1e9)return null;return powLesson(e.b,e.n,L);}
+    p=GEN.pow();return powLesson(p.b,p.n,L);
+  }
+  if(k==='log'){
+    if(e){
+      if(e.base<2||e.base>20||e.x<2)return null;
+      var kk=0,v=1;while(v<e.x&&kk<40){v*=e.base;kk++;}
+      if(v!==e.x||kk<1)return null;
+      return logLesson(e.base,kk,L);
+    }
+    p=GEN.log();return logLesson(p.base,p.k,L);
+  }
   if(k==='sqrt')return e?sqrtLesson(e.n,L):sqrtRandom(L);
   if(k==='add'){
     if(e){if(e.a.length>7||e.b.length>7)return null;return addLesson(Number(e.a),Number(e.b),L,null);}
@@ -471,12 +640,112 @@ function buildLesson(cmd,L){
   p=(k==='shift')?demoProblem('shift'):GEN[k]();
   return methodLesson(p,L);
 }
+// ---------- exponents and logarithms ----------
+function powLesson(b,n,L){
+  var Z=L==='zh',sc=[],title=tr(Z,'指数','Exponents'),ans=ipow(b,n);
+  var cur=b,parts=[];for(var i=2;i<=n;i++){parts.push(cur+' × '+b+' = '+cur*b);cur*=b;}
+  pushS(sc,tr(Z,'大家好！今天我们来学：指数。','Hi everyone! Today we are learning: exponents.'),null);
+  pushS(sc,tr(Z,'指数告诉我们：一个数要和自己连乘几次。','An exponent tells us how many times to multiply a number by itself.'),
+        b+sup(n)+' = '+Array(n+1).join(b+' × ').slice(0,-3));
+  pushS(sc,tr(Z,'来看 '+b+sup(n)+'：就是 '+n+' 个 '+b+' 相乘。一步一步算：'+parts.join('，')+'。',
+                'Look at '+b+sup(n)+': that is '+n+' copies of '+b+' multiplied together. Step by step: '+parts.join(', ')+'.'),
+        parts.join(' ; '));
+  pushS(sc,tr(Z,'所以 '+b+sup(n)+' = '+ans+'。','So '+b+sup(n)+' = '+ans+'.'),b+sup(n)+' = '+ans);
+  var c=pick([2,3,5]),m=rnd(2,3),k=rnd(2,3);
+  pushS(sc,tr(Z,'接下来：底数相同的两个数相乘，指数直接相加。','Next: when the base is the same, we just add the exponents.'),c+sup(m)+' × '+c+sup(k)+' = '+c+sup(m+k));
+  pushS(sc,tr(Z,'检查一下：'+ipow(c,m)+' × '+ipow(c,k)+' = '+ipow(c,m+k)+'，和 '+c+sup(m+k)+' = '+ipow(c,m+k)+' 一样。',
+                'Let us check: '+ipow(c,m)+' × '+ipow(c,k)+' = '+ipow(c,m+k)+', and '+c+sup(m+k)+' = '+ipow(c,m+k)+'. Same answer!'),null);
+  pushS(sc,tr(Z,'看规律：指数每少1，结果就除以2：8，4，2，1，然后是二分之一。所以除了0以外，任何数的0次方都是1，2的负1次方是二分之一。',
+                'Watch the pattern. Each time the exponent goes down by one, we divide by 2: 8, 4, 2, 1, then one half. So any number except zero to the power of zero is one, and 2 to the power of negative one is one half.'),
+        '2³=8, 2²=4, 2¹=2, 2⁰=1, 2⁻¹=1/2');
+  pushS(sc,tr(Z,'10的幂和小数点有关：10³ = 1000，有3个零；10的负2次方 = 0.01。指数就是小数点要跳的格数！',
+                'Powers of ten match the decimal point: 10³ = 1000, which has 3 zeros, and 10 to the power of negative 2 is 0.01. The exponent tells the decimal point how many hops to take!'),
+        '10³ = 1000 ; 10⁻² = 0.01');
+  pushS(sc,tr(Z,'我们的例子：'+b+sup(n)+' = '+ans+'。做得好，下次再见！','Our example: '+b+sup(n)+' = '+ans+'. Great job! See you next time!'),null);
+  return {title:title,ans:String(ans),text:b+sup(n),topic:'pow',script:sc};
+}
+function logLesson(base,k,L){
+  var Z=L==='zh',sc=[],title=tr(Z,'对数','Logarithms'),x=ipow(base,k),lg='log'+subs(base);
+  var ch=[];for(var i=1;i<=k;i++)ch.push(base+sup(i)+' = '+ipow(base,i));
+  pushS(sc,tr(Z,'大家好！今天我们来学：对数。','Hi everyone! Today we are learning: logarithms.'),null);
+  pushS(sc,tr(Z,'对数是在问一个问题：底数要乘几次，才能得到这个数？','A logarithm asks a question: how many times do we multiply the base to reach this number?'),null);
+  pushS(sc,tr(Z,'来看一道题：'+lg+' '+x+' 是多少？','Here is a problem: what is '+lg+' '+x+'?'),lg+' '+x+' = ?');
+  pushS(sc,tr(Z,'我们一次一次地乘：'+ch.join('，')+'。','Let us multiply one step at a time: '+ch.join(', ')+'.'),ch.join(' ; '));
+  pushS(sc,tr(Z,'乘了 '+k+' 次，就到了 '+x+'，所以 '+lg+' '+x+' = '+k+'。','It took '+k+' steps to reach '+x+', so '+lg+' '+x+' = '+k+'.'),lg+' '+x+' = '+k);
+  if(base===10)pushS(sc,tr(Z,'底数是10时有捷径：数零的个数。'+x+' 有 '+k+' 个零，所以答案是 '+k+'。','There is a shortcut when the base is ten: count the zeros. '+x+' has '+k+' zeros, so the answer is '+k+'.'),null);
+  var k1=rnd(1,4),k2=rnd(1,4),n1=ipow(10,k1),n2=ipow(10,k2),n3=ipow(10,k1+k2);
+  pushS(sc,tr(Z,'还有一条好玩的规则：相乘就是对数相加。'+n1+' 有 '+k1+' 个零，'+n2+' 有 '+k2+' 个零，'+n1+' × '+n2+' = '+n3+'，有 '+(k1+k2)+' 个零。',
+                'Here is a cool rule: multiplying means adding the logs. '+n1+' has '+k1+' zeros, '+n2+' has '+k2+' zeros, and '+n1+' × '+n2+' = '+n3+' has '+(k1+k2)+' zeros.'),
+        'log'+subs(10)+'('+n1+' × '+n2+') = '+k1+' + '+k2+' = '+(k1+k2));
+  pushS(sc,tr(Z,'我们的例子：'+lg+' '+x+' = '+k+'。做得好，下次再见！','Our example: '+lg+' '+x+' = '+k+'. Great job! See you next time!'),null);
+  return {title:title,ans:String(k),text:lg+' '+x,topic:'log',script:sc};
+}
+
+// ---------- fun hooks, quiz questions ----------
+function money(c){var d=Math.floor(c/100),r=c%100;return '$'+String(d).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+(r<10?'0':'')+r;}
+var HOOKS={
+  add:['Warm-up: can you add big numbers in your head? Watch this trick!','热身：你能在脑子里算大数加法吗？看看这个窍门！'],
+  mul:['Big multiplication looks scary, but we can chop it into small, friendly pieces!','大数乘法看起来吓人，但我们可以把它切成小块来算！'],
+  sqrt:['Here is a secret: you can find some square roots in your head in five seconds!','告诉你一个秘密：有些平方根，五秒钟就能心算出来！'],
+  shift:['Calculator on a break? Let us make the decimal point hop to the answer!','计算器休息了？让小数点自己跳到答案那里吧！'],
+  x5:['Multiplying by 5 is secretly half, then times ten. No calculator needed!','乘5其实就是先除以2再乘10，不需要计算器！'],
+  x25:['Think of 25 as a quarter. Four quarters make a dollar, and that is our trick!','把25想成一枚25美分硬币。四个25美分是一美元，这就是我们的窍门！'],
+  x11:['Eleven has a magic trick: the two digits spread apart like a sandwich!','11有个魔法：两个数字像三明治一样拉开！'],
+  head:['Here is a super trick for pairs of numbers that start the same and end with a team of ten!','有一种数对：十位相同，个位加起来是10。它们有个超级窍门！'],
+  sq5:['Numbers that end in 5 have the easiest squares. Watch!','个位是5的数，平方最好算。看好了！'],
+  x99:['99 is just 100 with one missing. That helps a lot!','99就是少了1的100，这能帮大忙！'],
+  add98:['98 is almost 100. Let us borrow from 100!','98差不多是100。我们向100借一点！'],
+  log:['Logarithms sound scary, but they only ask: how many times did we multiply? Like counting zeros!','对数听起来吓人，其实只是在问：乘了几次？就像数零一样！']
+};
+function hook(topic,L){
+  var Z=L==='zh';
+  if(topic==='pow'){
+    var paper=tr(Z,'想象把一张纸对折再对折。如果纸厚0.1毫米，而且你能折42次，厚度大约是44万公里，比到月球的距离还远。月球大约在38万4千公里外。这就是指数的力量！',
+                   'Imagine folding a sheet of paper in half again and again. If it is 0.1 millimeters thick and you could fold it 42 times, it would be about 440,000 kilometers thick, farther than the Moon, which is about 384,000 kilometers away. That is the power of exponents!');
+    var penny=tr(Z,'你想要一百万美元，还是一分钱每天翻一倍，翻30天？第30天，那一分钱会变成'+money(ipow(2,29))+'！这就是指数的力量！',
+                   'Would you rather have one million dollars, or a penny that doubles every day for 30 days? On day 30 that penny has grown to '+money(ipow(2,29))+'! That is the power of exponents!');
+    return pick([paper,penny]);
+  }
+  var h=HOOKS[topic];return h?(Z?h[1]:h[0]):null;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function numFmt(x){return normDec(Number(x).toFixed(8));}
+function makeChoices(ans){
+  var a=normDec(String(ans)),v=Number(a),dec=a.indexOf('.')>=0||v<1;
+  var cand=dec?[v*10,v/10,v*100,v/100,v+1]:[v+1,v-1,v+2,v-2,v+10,v-10,v*10,v+100];
+  var out=[a];
+  for(var i=0;i<cand.length&&out.length<3;i++){
+    var c=cand[i];if(!(c>=0))continue;
+    var s=numFmt(c);if(s!==a&&out.indexOf(s)<0)out.push(s);
+  }
+  return shuffle(out);
+}
+// one question with three choices, plus a way to build a worked solution
+function quizProblem(topic){
+  var a,b,r,p;
+  if(topic==='add'){a=rnd(120,899);b=rnd(120,899);return {text:a+' + '+b,ans:String(a+b),worked:function(L){return addLesson(a,b,L,null);}};}
+  if(topic==='mul'){a=rnd(12,99);b=rnd(3,9);return {text:a+' × '+b,ans:String(a*b),worked:function(L){return mulLesson(a,b,L);}};}
+  if(topic==='sqrt'){do{r=rnd(11,99);}while(r%10===0||r%10===5);return {text:'√'+r*r,ans:String(r),worked:function(L){return sqrtLesson(r*r,L);}};}
+  p=GEN[topic]();
+  return {text:p.text,ans:p.ans,worked:function(L){return methodLesson(p,L);}};
+}
+function makeQuiz(topic){
+  var q=quizProblem(topic);
+  return {topic:topic,q:q.text+' = ?',text:q.text,ans:q.ans,choices:makeChoices(q.ans),worked:q.worked};
+}
+var QUIZ_TOPICS=['add','mul','sqrt'].concat(METHODS);
+
+function buildLesson(cmd,L){
+  var les=buildLessonRaw(cmd,L);
+  if(les&&les.topic){var h=hook(les.topic,L);if(h)les.script.splice(1,0,{say:h,board:null,anim:null});}
+  return les;
+}
 /*END CORE*/
 
 // ---------- UI ----------
-var state={lang:'zh',tab:'learn',method:'shift',learnP:demoProblem('shift'),pm:'all',prob:null,solved:false,stats:{c:0,t:0,s:0}};
-try{var sv=JSON.parse(localStorage.getItem('mt_state')||'null');if(sv){if(sv.lang)state.lang=sv.lang;if(sv.stats)state.stats=sv.stats;}}catch(e){}
-function save(){try{localStorage.setItem('mt_state',JSON.stringify({lang:state.lang,stats:state.stats}));}catch(e){}}
+var state={lang:'en',tab:'learn',method:'shift',learnP:demoProblem('shift'),pm:'all',prob:null,solved:false,stats:{c:0,t:0,s:0},stars:0,sound:true};
+try{var sv=JSON.parse(localStorage.getItem('mt_state')||'null');if(sv){if(sv.lang)state.lang=sv.lang;if(sv.stats)state.stats=sv.stats;if(typeof sv.stars==='number')state.stars=sv.stars;if(typeof sv.sound==='boolean')state.sound=sv.sound;}}catch(e){}
+function save(){try{localStorage.setItem('mt_state',JSON.stringify({lang:state.lang,stats:state.stats,stars:state.stars,sound:state.sound}));}catch(e){}}
 function T(){return I18N[state.lang];}
 function el(id){return document.getElementById(id);}
 var timer=null;
@@ -537,7 +806,7 @@ function renderChrome(){
   var t=T();
   document.documentElement.lang=state.lang;
   el('t-title').textContent=t.title;el('t-sub').textContent=t.sub;el('t-note').textContent=t.note;
-  el('tab-learn').textContent=t.learn;el('tab-practice').textContent=t.practice;
+  el('tab-learn').textContent=t.learn;el('tab-practice').textContent=t.practice;el('tab-teacher').textContent=t.tch.tab;el('tab-game').textContent=t.tch.game.tab;renderFun();
   var lb=document.querySelectorAll('[data-lang]');
   for(var i=0;i<lb.length;i++)lb[i].setAttribute('aria-pressed',String(lb[i].dataset.lang===state.lang));
   var tb=document.querySelectorAll('[data-tab]');
@@ -581,8 +850,8 @@ function renderPractice(){
     var fb=el('fb');
     if(raw===''||isNaN(Number(raw))){fb.className='fb bad';fb.textContent=t.empty;return;}
     var good=Math.abs(Number(raw)-Number(state.prob.ans))<1e-9;
-    if(!state.attempted){state.attempted=true;state.stats.t++;if(good){state.stats.c++;state.stats.s++;}else state.stats.s=0;save();stats();}
-    if(good){state.solved=true;fb.className='fb ok';fb.textContent=t.ok+' '+state.prob.text+' = '+state.prob.ans;el('skp').textContent=t.nextQ;}
+    if(!state.attempted){state.attempted=true;state.stats.t++;if(good){state.stats.c++;state.stats.s++;addStar();}else state.stats.s=0;save();stats();}
+    if(good){state.solved=true;confetti();beep(true);fb.className='fb ok';fb.textContent=t.ok+' '+state.prob.text+' = '+state.prob.ans;el('skp').textContent=t.nextQ;}
     else{fb.className='fb bad';fb.textContent=t.bad;}
   }
   el('chk').onclick=check;
@@ -592,15 +861,414 @@ function renderPractice(){
   el('rst').onclick=function(){state.stats={c:0,t:0,s:0};save();stats();};
 }
 
+// ---------- fun layer: stars, badges, sound, confetti ----------
+var BADGES=[{n:5,zh:'数学新星',en:'Math Rookie'},{n:15,zh:'数字忍者',en:'Number Ninja'},{n:30,zh:'心算巫师',en:'Mental Math Wizard'},{n:60,zh:'数学超级明星',en:'Math Superstar'}];
+function badgeFor(n){var b=null;BADGES.forEach(function(x){if(n>=x.n)b=x;});return b;}
+function nextBadgeFor(n){for(var i=0;i<BADGES.length;i++)if(n<BADGES[i].n)return BADGES[i];return null;}
+var AC=null;
+function beep(ok){
+  if(!state.sound)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    var t0=AC.currentTime,notes=ok?[660,880,1100]:[200];
+    notes.forEach(function(f,i){
+      var o=AC.createOscillator(),g=AC.createGain(),s=t0+i*0.12;
+      o.type=ok?'sine':'triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(0.18,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+0.2);
+      o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+0.22);
+    });
+  }catch(e){}
+}
+function confetti(){
+  try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  var box=document.createElement('div');box.className='confetti';
+  var cols=['#e5594e','#f0b04a','#4cc38a','#4aa3e0','#b46be0'];
+  for(var i=0;i<36;i++){
+    var d=document.createElement('i');
+    d.style.left=(Math.random()*100)+'%';d.style.background=cols[i%5];
+    d.style.animationDelay=(Math.random()*0.3)+'s';d.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    box.appendChild(d);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},2300);
+}
+var toastTimer=null;
+function toast(msg){
+  var t=el('toast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show');},2600);
+}
+function renderFun(){
+  var fb=el('funbar');if(!fb)return;
+  var t=T().tch,b=badgeFor(state.stars),nb=nextBadgeFor(state.stars);
+  fb.innerHTML='<span>⭐ '+state.stars+'</span>'+(b?'<span class="badge">🏅 '+esc(b[state.lang])+'</span>':'')+
+    (nb?'<span class="mute">'+esc(t.nextBadge(nb.n-state.stars,nb[state.lang]))+'</span>':'')+
+    '<button class="btn" id="sndbtn" aria-pressed="'+state.sound+'">'+(state.sound?'🔊 '+t.sndOn:'🔇 '+t.sndOff)+'</button>';
+  el('sndbtn').onclick=function(){state.sound=!state.sound;save();renderFun();if(state.sound)beep(true);};
+}
+function addStar(){
+  var before=badgeFor(state.stars);state.stars++;save();renderFun();
+  var after=badgeFor(state.stars);
+  if(after&&(!before||after.n!==before.n))toast('🏅 '+T().tch.newBadge+after[state.lang]);
+}
+function cheer(){
+  beep(true);confetti();
+  var s=el('pres');if(s){s.classList.add('cheer');setTimeout(function(){s.classList.remove('cheer');},1300);}
+}
+function setHat(){
+  var ps=el('pres');if(!ps)return;
+  ps.classList.remove('hat-wizard','hat-party','hat-crown');
+  var h=pick(['hat-wizard','hat-party','hat-crown','']);if(h)ps.classList.add(h);
+}
+function renderQuiz(){
+  var box=el('quiz');if(!box)return;
+  var q=T2.quiz;if(!q){box.innerHTML='';return;}
+  var c=T().tch,h='<div class="quiz"><div class="qhead">🎯 '+esc(c.quizTitle)+'</div><div class="problem" style="font-size:1.6rem">'+esc(q.q)+'</div><div class="row">';
+  q.choices.forEach(function(ch,i){h+='<button class="btn choice" data-i="'+i+'">'+esc(ch)+'</button>';});
+  h+='</div><div class="fb" id="qfb"></div><button class="btn primary" id="qnext" hidden>'+esc(c.another)+'</button></div>';
+  box.innerHTML=h;
+  var bs=box.querySelectorAll('.choice');
+  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){
+    if(T2.quizDone)return;
+    var ch=q.choices[Number(this.dataset.i)],fb=el('qfb');
+    if(ch===q.ans){
+      T2.quizDone=true;this.classList.add('right');
+      if(!q.missed)addStar();
+      cheer();fb.className='fb ok';fb.textContent=pick(c.right);
+      el('qnext').hidden=false;
+    }else{
+      q.missed=true;this.disabled=true;this.classList.add('wrong');beep(false);
+      fb.className='fb bad';fb.textContent=c.tryAgain;
+    }
+  };
+  el('qnext').onclick=function(){T2.quiz=makeQuiz(T2.lesson.topic);T2.quizDone=false;renderQuiz();};
+}
+function showQuiz(){
+  if(!el('quiz')||!T2.lesson||!T2.lesson.topic)return;
+  T2.quiz=makeQuiz(T2.lesson.topic);T2.quizDone=false;renderQuiz();
+}
+
+// ---------- team game ----------
+var GAME={phase:'setup',cfg:{teams:3,rounds:6,topic:'mix',timer:20},custom:[],teams:[],qi:0,q:null,owner:0,turn:0,stage:'ask',wrong:[],missed:[],locked:false,msg:'',fb:'',fbcls:'',tick:null,t0:0,dur:0};
+var TCOL=['#e5594e','#3f8fe0','#2fa66a','#e0a82e'];
+function stopGameTimer(){if(GAME.tick){clearInterval(GAME.tick);GAME.tick=null;}}
+function topicLabel(k){return T().tch.topics[k]||T().names[k];}
+function renderGame(){
+  stopGameTimer();
+  if(GAME.phase==='setup')gameSetup();
+  else if(GAME.phase==='play'){gamePlay();if(!GAME.locked)startGameTimer();}
+  else gameEnd();
+}
+function opts(list,sel){return list.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===String(sel)?' selected':'')+'>'+esc(o[1])+'</option>';}).join('');}
+function gameSetup(){
+  var c=T().tch,g=c.game,cfg=GAME.cfg;
+  var topics=[['mix',g.mix]].concat(QUIZ_TOPICS.map(function(k){return [k,topicLabel(k)];}));
+  var h='<div class="card"><h2 class="gh">'+esc(g.title)+'</h2><p>'+esc(g.intro)+'</p><div class="grid2">'+
+    '<label>'+esc(g.teams)+'<br><select id="gteams">'+opts([[2,'2'],[3,'3'],[4,'4']],cfg.teams)+'</select></label>'+
+    '<label>'+esc(g.topic)+'<br><select id="gtopic">'+opts(topics,cfg.topic)+'</select></label>'+
+    '<label>'+esc(g.rounds)+'<br><select id="grounds">'+opts([[4,'4'],[6,'6'],[8,'8'],[10,'10'],[12,'12']],cfg.rounds)+'</select></label>'+
+    '<label>'+esc(g.timer)+'<br><select id="gtimer">'+opts([[0,g.noTimer],[15,'15 '+g.sec],[20,'20 '+g.sec],[30,'30 '+g.sec],[45,'45 '+g.sec]],cfg.timer)+'</select></label>'+
+    '</div><div class="grid2" id="gnames" style="margin-top:12px"></div>'+
+    '<div class="row" style="margin-top:14px"><button class="btn primary" id="gstart">'+esc(g.start)+'</button><button class="btn" id="glearn">'+esc(g.learn)+'</button></div></div>';
+  el('app').innerHTML=h;
+  function names(){
+    var n=Number(el('gteams').value),html='';
+    for(var i=0;i<n;i++)html+='<label style="border-left:6px solid '+TCOL[i]+';padding-left:8px">'+(i+1)+'<br><input type="text" data-n="'+i+'" value="'+esc(GAME.custom[i]||g.names[i])+'" maxlength="24" style="width:100%"></label>';
+    el('gnames').innerHTML=html;
+    var ins=el('gnames').querySelectorAll('input');
+    for(var j=0;j<ins.length;j++)ins[j].oninput=function(){GAME.custom[Number(this.dataset.n)]=this.value;};
+  }
+  names();
+  el('gteams').onchange=function(){cfg.teams=Number(this.value);names();};
+  el('gtopic').onchange=function(){cfg.topic=this.value;};
+  el('grounds').onchange=function(){cfg.rounds=Number(this.value);};
+  el('gtimer').onchange=function(){cfg.timer=Number(this.value);};
+  el('gstart').onclick=function(){beep(true);gameStart();};
+  el('glearn').onclick=function(){
+    var tp=cfg.topic==='mix'?pick(QUIZ_TOPICS):cfg.topic;
+    state.tab='teacher';render();startCmd({topic:tp});
+  };
+}
+function gameStart(){
+  var g=T().tch.game;
+  GAME.teams=[];
+  for(var i=0;i<GAME.cfg.teams;i++){
+    var nm=(GAME.custom[i]||'').trim()||g.names[i];
+    GAME.teams.push({name:nm,score:0});
+  }
+  GAME.qi=0;GAME.missed=[];GAME.phase='play';GAME.hat=pick(['hat-wizard','hat-party','hat-crown','']);
+  gameNext();
+}
+function gameSay(text){
+  var tok=++T2.tok;setTalking(true);
+  speak(text,tok,function(){if(tok===T2.tok)setTalking(false);});
+}
+function gameNext(){
+  if(GAME.qi>=GAME.cfg.rounds){gameFinish();return;}
+  var topic=GAME.cfg.topic==='mix'?pick(QUIZ_TOPICS):GAME.cfg.topic,g=T().tch.game;
+  GAME.q=makeQuiz(topic);GAME.q.ownerMissed=false;
+  GAME.owner=GAME.qi%GAME.teams.length;GAME.turn=GAME.owner;GAME.stage='ask';GAME.wrong=[];GAME.locked=false;GAME.fb='';GAME.fbcls='';
+  GAME.msg=g.ask(GAME.qi+1,GAME.teams[GAME.turn].name,GAME.q.text);
+  stopGameTimer();gamePlay();gameSay(GAME.msg);startGameTimer();
+}
+function gamePlay(){
+  var c=T().tch,g=c.game,q=GAME.q,h='<div class="card"><div class="score">';
+  GAME.teams.forEach(function(tm,i){
+    h+='<div class="tchip'+(i===GAME.turn&&!GAME.locked?' active':'')+'" style="--tc:'+TCOL[i]+'"><b>'+esc(tm.name)+'</b> '+tm.score+' '+esc(g.pts)+'</div>';
+  });
+  h+='</div><div class="stage" style="margin-top:12px"><div class="presenter">'+PRES_SVG+'</div><div class="board"><div class="bt">'+esc(g.roundLbl(GAME.qi+1,GAME.cfg.rounds))+'</div><div class="gq">'+esc(q.text)+' = ?</div></div></div>'+
+    '<div class="subtitle" id="subt" role="status">'+esc(GAME.msg)+'</div>';
+  if(GAME.cfg.timer>0)h+='<div class="timerbar"><i id="tbar"></i></div><div class="stats" id="tleft"></div>';
+  h+='<div class="row" id="gch" style="margin-top:8px">';
+  q.choices.forEach(function(ch,i){
+    var isWrong=GAME.wrong.indexOf(i)>=0,cls='btn choice'+(isWrong?' wrong':'')+(GAME.locked&&ch===q.ans?' right':'');
+    h+='<button class="'+cls+'" data-i="'+i+'"'+((GAME.locked||isWrong)?' disabled':'')+'>'+esc(ch)+'</button>';
+  });
+  h+='</div><div class="fb'+(GAME.fbcls?' '+GAME.fbcls:'')+'" id="gfb">'+esc(GAME.fb)+'</div>'+
+     '<div class="row"><button class="btn primary" id="gnext"'+(GAME.locked?'':' hidden')+'>'+esc(GAME.qi+1>=GAME.cfg.rounds?g.finish:g.next)+'</button></div></div>';
+  el('app').innerHTML=h;
+  var bs=el('gch').querySelectorAll('.choice');
+  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){gameAnswer(Number(this.dataset.i));};
+  el('gnext').onclick=function(){GAME.qi++;gameNext();};
+  var ps=el('pres');if(ps&&GAME.hat)ps.classList.add(GAME.hat);
+}
+function startGameTimer(){
+  stopGameTimer();
+  if(GAME.cfg.timer<=0||GAME.locked)return;
+  GAME.dur=GAME.cfg.timer*1000*TS;GAME.t0=Date.now();
+  GAME.tick=setInterval(function(){
+    var el_=Date.now()-GAME.t0,bar=el('tbar'),lf=el('tleft');
+    if(bar)bar.style.width=Math.max(0,100-100*el_/GAME.dur)+'%';
+    if(lf)lf.textContent=Math.max(0,Math.ceil((GAME.dur-el_)/1000/TS))+' '+T().tch.game.sec;
+    if(el_>=GAME.dur){stopGameTimer();gameMiss(true);}
+  },200);
+}
+function gameAnswer(i){
+  if(GAME.locked)return;
+  var q=GAME.q,g=T().tch.game,ch=q.choices[i];
+  if(ch===q.ans){
+    stopGameTimer();
+    var pts=GAME.stage==='ask'?10:5;
+    GAME.teams[GAME.turn].score+=pts;GAME.locked=true;
+    if(q.ownerMissed)GAME.missed.push(q);
+    GAME.fb=g.good(pts);GAME.fbcls='ok';GAME.msg=GAME.teams[GAME.turn].name+': '+g.good(pts);
+    gamePlay();cheer();gameSay(g.good(pts));
+  }else{
+    GAME.wrong.push(i);beep(false);
+    gameMiss(false);
+  }
+}
+function gameMiss(timeUp){
+  var g=T().tch.game,q=GAME.q;
+  stopGameTimer();
+  if(GAME.stage==='ask')q.ownerMissed=true;
+  if(GAME.stage==='ask'&&GAME.teams.length>1){
+    GAME.stage='steal';GAME.turn=(GAME.owner+1)%GAME.teams.length;
+    GAME.fb=(timeUp?g.timeUp+' ':'')+g.wrongSteal;GAME.fbcls='bad';
+    GAME.msg=g.steal(GAME.teams[GAME.turn].name);
+    gamePlay();gameSay(GAME.msg);startGameTimer();
+  }else{
+    GAME.locked=true;GAME.missed.push(q);
+    GAME.fb=(timeUp?g.timeUp+' ':'')+g.fail(q.ans);GAME.fbcls='bad';GAME.msg=g.fail(q.ans);
+    gamePlay();gameSay(GAME.msg);
+  }
+}
+function gameFinish(){
+  stopGameTimer();GAME.phase='end';gameEnd();
+  confetti();beep(true);
+}
+function gameEnd(){
+  var g=T().tch.game,L=state.lang;
+  var sorted=GAME.teams.map(function(t,i){return {name:t.name,score:t.score,i:i};}).sort(function(a,b){return b.score-a.score;});
+  var top=sorted[0].score,win=sorted.filter(function(t){return t.score===top;}).map(function(t){return t.name;});
+  var h='<div class="card"><h2 class="gh">'+esc(g.final)+'</h2><p style="font-size:1.2rem"><b>'+esc(win.length>1?g.tie(win.join(' / ')):g.winner(win[0]))+'</b></p><div class="score">';
+  sorted.forEach(function(t,k){h+='<div class="tchip'+(t.score===top?' active':'')+'" style="--tc:'+TCOL[t.i]+'">'+(k+1)+'. <b>'+esc(t.name)+'</b> '+t.score+' '+esc(g.pts)+'</div>';});
+  h+='</div><h3 style="margin:16px 0 4px">'+esc(g.review)+'</h3>';
+  if(!GAME.missed.length)h+='<p>'+esc(g.noMiss)+'</p>';
+  else{
+    h+='<ul class="review">';
+    GAME.missed.forEach(function(q){
+      var w=q.worked(L),lines=w.script.length>2?w.script.slice(1,-1):w.script;
+      h+='<li><b>'+esc(q.text)+' = '+esc(q.ans)+'</b><ol>'+lines.map(function(s){return '<li>'+esc(s.say)+'</li>';}).join('')+'</ol></li>';
+    });
+    h+='</ul>';
+  }
+  h+='<div class="row" style="margin-top:14px"><button class="btn primary" id="gagain">'+esc(g.playAgain)+'</button><button class="btn" id="gback">'+esc(g.backSetup)+'</button></div></div>';
+  el('app').innerHTML=h;
+  el('gagain').onclick=function(){gameStart();};
+  el('gback').onclick=function(){GAME.phase='setup';renderGame();};
+}
+
+// ---------- teacher tab: cartoon presenter that speaks the lesson ----------
+var synth=(typeof window!=='undefined'&&window.speechSynthesis)||null;
+var TS=1;try{TS=Number(new URLSearchParams(location.search).get('ts'))||1;}catch(e){}
+var T2={lesson:null,i:0,playing:false,done:false,tok:0,rate:1,lines:[],timer:null,anim:null,voiceName:''};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var PRES_SVG='<svg id="pres" viewBox="0 -34 160 234" role="img" aria-label="presenter">'+
+ '<path d="M18 200 Q18 142 80 140 Q142 142 142 200Z" fill="#2f6f9f"/>'+
+ '<rect x="68" y="118" width="24" height="26" rx="8" fill="#f3cfa8"/>'+
+ '<path d="M80 152 L60 141 L60 163Z M80 152 L100 141 L100 163Z" fill="#c8372d"/><circle cx="80" cy="152" r="5" fill="#a52a22"/>'+
+ '<circle cx="80" cy="80" r="48" fill="#f6d3b0" stroke="#3b2a1e" stroke-width="2"/>'+
+ '<path d="M32 74 Q34 28 80 30 Q126 28 128 74 Q112 50 80 52 Q48 50 32 74Z" fill="#2b2118"/>'+
+ '<circle cx="60" cy="80" r="13" fill="#ffffff" fill-opacity=".55" stroke="#3b2a1e" stroke-width="3"/>'+
+ '<circle cx="100" cy="80" r="13" fill="#ffffff" fill-opacity=".55" stroke="#3b2a1e" stroke-width="3"/>'+
+ '<path d="M73 80 H87" stroke="#3b2a1e" stroke-width="3" fill="none"/>'+
+ '<circle class="eye" cx="60" cy="80" r="4" fill="#3b2a1e"/><circle class="eye" cx="100" cy="80" r="4" fill="#3b2a1e"/>'+
+ '<circle cx="42" cy="98" r="6" fill="#f2a6a0" opacity=".6"/><circle cx="118" cy="98" r="6" fill="#f2a6a0" opacity=".6"/>'+
+ '<path class="smile" d="M68 102 Q80 114 92 102" fill="none" stroke="#7a2e2e" stroke-width="3" stroke-linecap="round"/>'+
+ '<ellipse class="mouth" cx="80" cy="106" rx="10" ry="5" fill="#7a2e2e"/>'+
+ '<g class="hat h-wizard"><path d="M46 42 L80 -30 L114 42Z" fill="#5b3fa0"/><rect x="34" y="36" width="92" height="10" rx="5" fill="#4a3290"/><path d="M80 2 l3 7 7 1 -5 5 2 7 -7 -4 -7 4 2 -7 -5 -5 7 -1z" fill="#ffd54a"/></g>'+
+ '<g class="hat h-party"><path d="M56 42 L80 -22 L104 42Z" fill="#e5594e"/><path d="M62 26 L98 26 M67 12 L93 12" stroke="#fff" stroke-width="4"/><circle cx="80" cy="-24" r="7" fill="#ffd54a"/></g>'+
+ '<g class="hat h-crown"><path d="M48 40 L52 8 L66 24 L80 2 L94 24 L108 8 L112 40Z" fill="#f0b04a" stroke="#b07a1c" stroke-width="2"/><circle cx="80" cy="14" r="4" fill="#e5594e"/></g></svg>';
+
+function langVoices(){
+  if(!synth)return [];
+  var p=state.lang==='zh'?'zh':'en';
+  return synth.getVoices().filter(function(v){return (v.lang||'').toLowerCase().indexOf(p)===0;});
+}
+function pickVoice(){
+  var vs=langVoices();if(!vs.length)return null;
+  for(var i=0;i<vs.length;i++)if(vs[i].name===T2.voiceName)return vs[i];
+  return vs[0];
+}
+function setTalking(on){var s=el('pres');if(s){if(on)s.classList.add('talking');else s.classList.remove('talking');}}
+function stopAll(){
+  T2.tok++;clearTimeout(T2.timer);clearTimeout(T2.anim);
+  if(synth){try{synth.cancel();}catch(e){}}
+  setTalking(false);
+}
+function subtitle(txt){var s=el('subt');if(s)s.textContent=txt;}
+function renderBoard(){
+  var b=el('blines'),t=el('btitle');if(!b)return;
+  var h='';T2.lines.forEach(function(x){if(x!==null)h+='<div class="bl">'+x+'</div>';});
+  b.innerHTML=h;
+  if(t)t.textContent=T2.lesson?T2.lesson.title:'';
+}
+function playAnim(frames){
+  var d=el('bdig');if(!d)return;
+  var f=0;d.innerHTML=digitsHTML(frames[0]);
+  clearTimeout(T2.anim);
+  (function tick(){
+    if(f<frames.length-1){T2.anim=setTimeout(function(){f++;d.innerHTML=digitsHTML(frames[f],f===frames.length-1);tick();},Math.round(750*TS));}
+  })();
+}
+function speak(text,tok,cb){
+  var Z=state.lang==='zh',done=false,wd=null;
+  function fin(){if(done)return;done=true;clearTimeout(wd);cb();}
+  var est=Math.round((text.length*(Z?300:90)/T2.rate+2200)*TS);
+  var v=pickVoice();
+  if(!synth||!v||TS!==1){wd=setTimeout(fin,est);return;}
+  var u=new SpeechSynthesisUtterance(speakable(text,state.lang));
+  u.voice=v;u.lang=v.lang;u.rate=T2.rate;
+  u.onend=fin;
+  u.onerror=function(e){
+    if(e&&e.error==='not-allowed'&&!T2.blockedShown){
+      T2.blockedShown=true;toast(T().tch.tapVoice);
+      document.addEventListener('pointerdown',function once(){
+        document.removeEventListener('pointerdown',once);T2.blockedShown=false;
+        if(T2.lesson&&state.tab==='teacher')startLesson(T2.lesson);
+      });
+    }
+    fin();
+  };
+  wd=setTimeout(fin,est*2+4000);
+  try{synth.speak(u);}catch(e){fin();}
+}
+function updateCtl(){
+  var c=T().tch,pb=el('tpause'),sb=el('tstop');if(!pb)return;
+  pb.disabled=!T2.lesson;sb.disabled=!T2.lesson;
+  pb.textContent=T2.done?c.replay:(T2.playing||!T2.lesson?c.pause:c.resume);
+}
+function runStep(){
+  var tok=++T2.tok,item=T2.lesson&&T2.lesson.script[T2.i];
+  if(!item){T2.playing=false;T2.done=true;setTalking(false);subtitle(T().tch.end);updateCtl();showQuiz();return;}
+  if(T2.lines.length<=T2.i)T2.lines.push(item.board===null||item.board===undefined?null:esc(item.board));
+  renderBoard();subtitle(item.say);
+  if(item.anim)playAnim(item.anim);
+  setTalking(true);
+  speak(item.say,tok,function(){
+    if(tok!==T2.tok)return;
+    setTalking(false);
+    T2.timer=setTimeout(function(){if(tok!==T2.tok)return;T2.i++;runStep();},Math.round(700*TS/T2.rate));
+  });
+}
+function startLesson(lesson){
+  stopAll();T2.lesson=lesson;T2.i=0;T2.lines=[];T2.playing=true;T2.done=false;T2.quiz=null;renderQuiz();setHat();
+  var bd=el('bdig');if(bd)bd.innerHTML='';
+  updateCtl();runStep();
+}
+function startCmd(cmd){
+  var lesson=buildLesson(cmd,state.lang);
+  if(!lesson){stopAll();T2.lesson=null;T2.playing=false;T2.done=false;T2.lines=[];renderBoard();subtitle(T().tch.unsupported);updateCtl();return;}
+  startLesson(lesson);
+}
+function fillVoices(){
+  var sel=el('tvoice');if(!sel)return;
+  var vs=langVoices(),h='';
+  vs.forEach(function(v){h+='<option value="'+esc(v.name)+'"'+(v.name===T2.voiceName?' selected':'')+'>'+esc(v.name)+'</option>';});
+  sel.innerHTML=h;sel.disabled=!vs.length;
+  var n=el('vnote');if(n)n.textContent=(synth&&vs.length&&TS===1)?'':T().tch.novoice;
+}
+if(synth){synth.onvoiceschanged=function(){if(state.tab==='teacher')fillVoices();};}
+
+function renderTeacher(){
+  var t=T(),c=t.tch;
+  var h='<div class="card"><div class="stage"><div class="presenter">'+PRES_SVG+'</div>'+
+    '<div class="board"><div class="bt" id="btitle"></div><div class="digits" id="bdig"></div><div id="blines"></div></div></div>'+
+    '<div class="subtitle" id="subt" role="status">'+esc(c.idle)+'</div><div id="quiz"></div>'+
+    '<div class="row"><input type="text" id="cmd" style="width:min(100%,24em)" placeholder="'+esc(c.ph)+'" aria-label="command">'+
+    '<button class="btn primary" id="tgo">'+c.start+'</button></div>'+
+    '<div class="chips" id="tchips" style="margin-top:12px"></div>'+
+    '<div class="row"><button class="btn" id="tpause"></button><button class="btn" id="tstop">'+c.stop+'</button>'+
+    '<label>'+c.speed+' <input type="range" id="trate" min="0.7" max="1.4" step="0.1" value="'+T2.rate+'"></label>'+
+    '<label>'+c.voice+' <select id="tvoice"></select></label></div>'+
+    '<p class="stats" id="vnote"></p></div>';
+  el('app').innerHTML=h;
+  var chips='<button id="trand">'+c.random+'</button>';
+  ['add','mul','sqrt'].concat(METHODS).forEach(function(k){
+    chips+='<button data-topic="'+k+'">'+(c.topics[k]||t.names[k])+'</button>';
+  });
+  el('tchips').innerHTML=chips;
+  var tb=el('tchips').querySelectorAll('[data-topic]');
+  for(var i=0;i<tb.length;i++)tb[i].onclick=function(){startCmd({topic:this.dataset.topic});};
+  el('trand').onclick=function(){startCmd({topic:pick(['add','mul','sqrt'].concat(METHODS))});};
+  function go(){var v=el('cmd').value.trim();if(!v)return;startCmd(parseCommand(v));}
+  el('tgo').onclick=go;
+  el('cmd').onkeydown=function(e){if(e.key==='Enter')go();};
+  el('tpause').onclick=function(){
+    if(!T2.lesson)return;
+    if(T2.done){startLesson(T2.lesson);return;}
+    if(T2.playing){T2.playing=false;stopAll();}else{T2.playing=true;runStep();}
+    updateCtl();
+  };
+  el('tstop').onclick=function(){
+    stopAll();T2.lesson=null;T2.playing=false;T2.done=false;T2.lines=[];T2.quiz=null;renderQuiz();
+    renderBoard();var bd=el('bdig');if(bd)bd.innerHTML='';subtitle(T().tch.idle);updateCtl();
+  };
+  el('trate').oninput=function(){T2.rate=Number(this.value);};
+  el('tvoice').onchange=function(){T2.voiceName=this.value;};
+  fillVoices();updateCtl();
+}
+
 function render(){
-  clearTimer();renderChrome();
-  if(state.tab==='learn')renderLearn();else renderPractice();
+  clearTimer();stopAll();stopGameTimer();T2.lesson=null;T2.playing=false;T2.done=false;T2.lines=[];T2.quiz=null;
+  renderChrome();
+  if(state.tab==='learn')renderLearn();else if(state.tab==='practice')renderPractice();else if(state.tab==='game')renderGame();else renderTeacher();
 }
 var lbs=document.querySelectorAll('[data-lang]');
 for(var i=0;i<lbs.length;i++)lbs[i].onclick=function(){state.lang=this.dataset.lang;save();render();};
 var tbs=document.querySelectorAll('[data-tab]');
 for(i=0;i<tbs.length;i++)tbs[i].onclick=function(){state.tab=this.dataset.tab;render();};
 render();
+// open with a command from a link, e.g. math-tricks?teach=multiplication  or  ?teach=教乘法&lang=zh
+try{
+  var qp=new URLSearchParams(location.search),tq=qp.get('teach'),lq=qp.get('lang'),tabq=qp.get('tab');
+  if(lq==='zh'||lq==='en')state.lang=lq;
+  if(tq){state.tab='teacher';render();var ci=el('cmd');if(ci)ci.value=tq;startCmd(parseCommand(tq));}
+  else if(tabq==='learn'||tabq==='practice'||tabq==='teacher'||tabq==='game'){state.tab=tabq;render();}
+  else if(lq){render();}
+}catch(e){}
 </script>
 </body>
 </html>
