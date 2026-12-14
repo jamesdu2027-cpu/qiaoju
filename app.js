@@ -109,7 +109,7 @@ async function mineView() {
   ((await db.rpc('my_post_views')).data || []).forEach(r => { vm[r.id] = r.views; });
   const all = data || [], rows = all.filter(p => p.status === mineTab);
   $('#app').innerHTML = `<div class="card"><button class="btn" onclick="mineOn=false;editId=null;render()">返回列表</button>
-  <h2>我的文章</h2><div class="cats">${Object.keys(ST).map(k => `<button class="${k === mineTab ? 'on' : ''}" onclick="mineTab='${k}';editId=null;render()">${ST[k]} (${all.filter(p => p.status === k).length})</button>`).join('')}</div></div>
+  <h2>我的文章</h2><p class="meta"><b>公開文章 ${all.filter(p => p.status === 'public').length} 篇，累計 ${all.filter(p => p.status === 'public').reduce((n, p) => n + (vm[p.id] || 0), 0)} 次瀏覽</b></p><div class="cats">${Object.keys(ST).map(k => `<button class="${k === mineTab ? 'on' : ''}" onclick="mineTab='${k}';editId=null;render()">${ST[k]} (${all.filter(p => p.status === k).length})</button>`).join('')}</div></div>
   <div id="ef"></div>
   <div class="card">${rows.map(p => `<div class="row"><b style="cursor:pointer" onclick="openId=${p.id};mineOn=false;render()">${esc(p.title)}</b><span>${p.kind === 'blog' ? '博客' : '論壇'} · ${esc(p.category)}${p.status === 'public' ? ' · ' + (vm[p.id] || 0) + ' 次瀏覽' : ''}</span> <button class="btn" onclick="editPost(${p.id})">編輯</button> <button class="btn" onclick="delPost(${p.id},true)">刪除</button></div>`).join('') || '<p class="meta">這裡還沒有文章</p>'}</div>`;
 }
@@ -134,7 +134,7 @@ async function detail() {
     const seen = JSON.parse(sessionStorage.getItem('seen') || '[]');
     if (!mine && p.status === 'public' && !seen.includes(p.id)) { seen.push(p.id); sessionStorage.setItem('seen', JSON.stringify(seen)); db.rpc('bump_view', { pid: p.id }); }
   } catch (e) {}
-  const extra = (p.updated_at ? ' · 已編輯 ' + new Date(p.updated_at).toLocaleDateString() : '') + (p.status !== 'public' ? ' · ' + ST[p.status] : '');
+  let vtxt = ''; if (mine && p.status === 'public') { try { const r = ((await db.rpc('my_post_views')).data || []).find(x => x.id === p.id); vtxt = ' · ' + (r ? r.views : 0) + ' 次瀏覽'; } catch (e) {} } const extra = (p.updated_at ? ' · 已編輯 ' + new Date(p.updated_at).toLocaleDateString() : '') + (p.status !== 'public' ? ' · ' + ST[p.status] : '') + vtxt;
   $('#app').innerHTML = `<div class="card"><button class="btn" onclick="openId=null;render()">返回列表</button>${mine ? ` <button class="btn" onclick="startEdit(${p.id},'${p.status}')">編輯</button> <button class="btn" onclick="delPost(${p.id})">刪除</button>` : ''}
   <h2>${esc(p.title)}</h2><div class="meta">${esc(p.category)} · ${esc(p.author_name)}${extra}</div><p class="body">${esc(p.body)}</p>
   <h3>${rs.length} 則回覆</h3>${rs.map(r => `<p><b>${esc(r.author_name)}</b><br><span class="body">${esc(r.body)}</span></p>`).join('')}
